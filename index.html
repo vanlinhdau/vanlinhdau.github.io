@@ -2434,8 +2434,8 @@ const Game = (function () {
   // ----- hết đợt 5 -----
   // ----- Đợt 6: thay hiệu ứng, tên cho các lá trùng nhau (giữ nguyên mã lá) -----
   m('y1','yt',(__E?"Nurse":"Y Tá"),'👩‍⚕️',700,(__E?"End of turn: you heal 100 LP and cure 100 poison.":"Cuối lượt: bạn hồi 100 điểm gốc, giải 100 độc."), { cost: 1, endTurn: [{ k: 'heal', v: 100 }, { k: 'detox', v: 100 }] });
-  m('y2','yt',(__E?"Doctor":"Bác Sĩ"),'🧑‍⚕️',900,(__E?"Fit 100. On summon: examine 1 card in the opponent's hand and cure 200 poison.":"Khỏe 100. Ra sân: khám 1 lá trên tay đối thủ, giải 200 độc."), { cost: 2, fit: 100, onSummon: [{ k: 'exam', v: 1 }, { k: 'detox', v: 200 }] });
-  m('y3','yt',(__E?"Orderly":"Hộ Lý"),'🧹',1000,(__E?"Fit 200.":"Khỏe 200."), { cost: 2, fit: 200 });
+  m('y2','yt',(__E?"Doctor":"Bác Sĩ"),'🧑‍⚕️',1200,(__E?"Fit 200. On summon: examine 1 card in the opponent's hand and cure 200 poison.":"Khỏe 200. Ra sân: khám 1 lá trên tay đối thủ, giải 200 độc."), { cost: 3, fit: 200, onSummon: [{ k: 'exam', v: 1 }, { k: 'detox', v: 200 }] });
+  m('y3','yt',(__E?"Orderly":"Hộ Lý"),'🧹',700,(__E?"Fit 100.":"Khỏe 100."), { cost: 1, fit: 100 });
   m('y4','yt',(__E?"Child Doctor":"Bác Sĩ Nhi"),'🧸',1100,(__E?"End of turn: you heal 200 LP.":"Cuối lượt: bạn hồi 200 điểm gốc."), { cost: 3, endTurn: [{ k: 'heal', v: 200 }] });
   m('y5','yt',(__E?"Surgeon":"Bác Sĩ Mổ"),'😷',1400,(__E?"On kill: you heal 300 LP.":"Hủy được quái trong trận: bạn hồi 300 điểm gốc."), { cost: 3, onWin: { k: 'heal', v: 300 } });
   s('y6','yt',(__E?"Take Medicine":"Uống Thuốc"),'💊',1,(__E?"You heal 600 LP and cure 300 poison.":"Bạn hồi 600 điểm gốc, giải 300 độc."),[{ k: 'heal', v: 600 }, { k: 'detox', v: 300 }], { cost: 1 });
@@ -3891,7 +3891,7 @@ const BOSS={x:170,y:345,lp:8000,gold:500};
 function tStars(k){ return (prof.tour.stars[k]|0); }
 function regionOpen(el){ if(el===prof.starter||(!REG[prof.starter]&&el==='moc')) return true; return ADJ.some(a=>(a[0]===el&&tStars(a[1]+'-2')>0)||(a[1]===el&&tStars(a[0]+'-2')>0)); }
 // ----- Vận hành: version.json trên trang web giữ số bản mới nhất, lịch bảo trì và công tắc góp ý -----
-const VER=13; let SV=null, svReady=false, svAt=0, fbKind='bug', fbText='', fbBusy=false;
+const VER=14; let SV=null, svReady=false, svAt=0, fbKind='bug', fbText='', fbBusy=false;
 function dayOf(ms){ const d=new Date(ms+VNZ); return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate(); }
 function hm(ms){ const d=new Date(ms), p=x=>(x<10?'0':'')+x; return p(d.getHours())+':'+p(d.getMinutes()); }
 function checkVer(){ if(!NET||typeof fetch!=='function') return Promise.resolve();
