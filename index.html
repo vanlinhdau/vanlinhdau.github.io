@@ -1961,7 +1961,7 @@ const Game = (function () {
   // ĐỘC · Bộc phát
   m('x22', 'doc', (__E?'Blast Mushroom':'Nấm Nổ'), '🍄', 600, (__E?'When destroyed: deal damage equal to the opponent\'s poison.':'Bị hủy: gây sát thương bằng số độc đối thủ đang mang.'), { cost: 1, onDestroy: { k: 'burnPoison', v: 1 } });
   m('x23', 'doc', (__E?'Venom Mage':'Thuật Sĩ Độc'), '🧪', 1000, (__E?'On summon: deal damage equal to the opponent\'s poison.':'Ra sân: gây sát thương bằng số độc đối thủ đang mang.'), { cost: 3, onSummon: { k: 'burnPoison', v: 1 } });
-  s('x24', 'doc', (__E?'Detonate':'Kích Nổ'), '💥', 2, (__E?'Usable from turn 5. Deal damage equal to 3 times the opponent\'s poison, then remove all their poison.':'Chỉ dùng được từ lượt 5. Gây sát thương bằng 3 lần số độc đối thủ đang mang, rồi xóa hết độc của họ.'), { k: 'detonate', v: 3 }, { cost: 2, from: 5 });
+  s('x24', 'doc', (__E?'Detonate':'Kích Nổ'), '💥', 2, (__E?'Usable from turn 5. Deal damage equal to 3 times the poison the opponent carries (up to 3500), then clear all their poison.':'Chỉ dùng được từ lượt 5. Gây sát thương bằng 3 lần số độc đối thủ đang mang (tối đa 3500), rồi xóa hết độc của họ.'), { k: 'detonate', v: 3, max: 3500 }, { cost: 2, from: 5 });
   s('x25', 'doc', (__E?'Brew Venom':'Ủ Độc'), '⚗️', 1, (__E?'Opponent +100 poison. If they already carry 300 poison or more: 200 more.':'Đối thủ +100 độc. Nếu họ đang mang từ 300 độc trở lên: thêm 200 nữa.'), { k: 'brew', v: 100 }, { cost: 1, rare: true });
 
   // ----- Đợt 3: mỗi tộc thêm một lối (26–29) -----
@@ -3163,7 +3163,7 @@ const Game = (function () {
   function has(P, r) { return !!(P.relics && P.relics.indexOf(r) >= 0); }
   const NOFIX = typeof process !== 'undefined' && process.env && process.env.NOFIX === '1';
   const GATE = +((typeof process !== 'undefined' && process.env && process.env.GATE) || 1), XV = (typeof process !== 'undefined' && process.env && +process.env.XV) || 0;
-  const DEF_BONUS = 100, CARRY = 1, FROZEN_HIT = 300, FINAL_TURN = 10, PURIFY = 300, PSN_MAX = +((typeof process !== 'undefined' && process.env && process.env.PSN) || 1000);
+  const DEF_BONUS = 100, CARRY = 1, FROZEN_HIT = 300, FINAL_TURN = 10, PURIFY = 300, PSN_MAX = +((typeof process !== 'undefined' && process.env && process.env.PSN) || 999999);
   function energy(S, p) { const P = S.players[p]; return Math.max(1, Math.min(S.turn + 1, MAX_EN) + (has(P, 'gem') ? 1 : 0) + (has(P, 'hourglass') && S.turn === 1 ? 2 : 0) + (P.en || 0)); }
   function costAt(S, p, id, lane) { if (C[id].from && S.turn < (GATE > 1 ? GATE : C[id].from)) return 99; let k = C[id].cost; if (C[id].type === 's' && S.players[p].seen && S.players[p].seen.indexOf(id) >= 0) k++; if (terrOn(S, lane) === 'market') k--; if (C[id].rare && has(S.players[p], 'seal')) k--; return Math.max(0, k); }
 
@@ -3491,7 +3491,7 @@ const Game = (function () {
         case 'chainKill': for (const l of [lane - 1, lane + 1]) { const g = l >= 0 && l < 3 ? Q.mon[l] : null; if (g && eff(g) <= e.v && S.winner == null) { say && say((__E?`${src}: lightning jumps to ${cn(g)}.`:`${src}: sét lan sang ${cn(g)}.`), { p: q, lane: l }); destroy(q, l); } } break;
         case 'destroyFrozen': if (opp && opp.frz > 0) { say && say((__E?`${src} shatters ${cn(opp)}.`:`${src} đập vỡ ${cn(opp)}.`), { p, lane }); destroy(q, lane); } break;
         case 'avalanche': doEff(p, lane, { k: 'burn', v: Math.min(e.max, e.v * S.turn) }, src); break;
-        case 'detonate': if (Q.poison > 0) { const v = Q.poison * e.v; Q.poison = 0; say && say((__E?`${src}: the poison on ${nm(q)} detonates.`:`${src}: độc trên ${nm(q)} phát nổ.`), { p: q, psn: 1 }); hurt(q, v, { src: 'effect' }); } break;
+        case 'detonate': if (Q.poison > 0) { const v = Math.min(e.max || 99999, Q.poison * e.v); Q.poison = 0; say && say((__E?`${src}: the poison on ${nm(q)} detonates.`:`${src}: độc trên ${nm(q)} phát nổ.`), { p: q, psn: 1 }); hurt(q, v, { src: 'effect' }); } break;
         case 'brew': { const add = e.v + (Q.poison >= 300 ? 200 : 0); Q.poison = Math.min(PSN_MAX, Q.poison + add); say && say((__E?`${src}: ${nm(q)} +${add} poison (now ${Q.poison}).`:`${src}: ${nm(q)} +${add} độc (đang mang ${Q.poison}).`), { p: q, psn: 1 }); } break;
         case 'cleanse': if (P.poison || P.noheal) { P.poison = 0; P.noheal = 0; say && say((__E?`${src}: ${nm(p)} is cured of all poison and curses.`:`${src}: ${nm(p)} được giải hết độc và lời nguyền.`), { p, heal: 0 }); } for (let l = 0; l < 3; l++) { const g = P.mon[l], b0 = g && (g.b || C[g.c].atk); if (g && g.atk < b0) { const v = Math.min(PURIFY, b0 - g.atk); g.atk += v; say && say((__E?`${src}: ${cn(g)} regains ${v} ATK.`:`${src}: ${cn(g)} hồi lại ${v} Công.`), { p, lane: l, stat: v }); } } break;
         case 'curse': Q.noheal = Math.max(Q.noheal, e.v); say && say((__E?`${src}: ${nm(q)} cannot heal LP for ${e.v} turns.`:`${src}: ${nm(q)} không hồi được điểm gốc trong ${e.v} lượt.`), { p: q }); break;
@@ -3884,7 +3884,7 @@ const BOSS={x:170,y:345,lp:8000,gold:500};
 function tStars(k){ return (prof.tour.stars[k]|0); }
 function regionOpen(el){ if(el===prof.starter||(!REG[prof.starter]&&el==='moc')) return true; return ADJ.some(a=>(a[0]===el&&tStars(a[1]+'-2')>0)||(a[1]===el&&tStars(a[0]+'-2')>0)); }
 // ----- Vận hành: version.json trên trang web giữ số bản mới nhất, lịch bảo trì và công tắc góp ý -----
-const VER=11; let SV=null, svReady=false, svAt=0, fbKind='bug', fbText='', fbBusy=false;
+const VER=12; let SV=null, svReady=false, svAt=0, fbKind='bug', fbText='', fbBusy=false;
 function dayOf(ms){ const d=new Date(ms); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
 function hm(ms){ const d=new Date(ms), p=x=>(x<10?'0':'')+x; return p(d.getHours())+':'+p(d.getMinutes()); }
 function checkVer(){ if(!NET||typeof fetch!=='function') return Promise.resolve();
@@ -3987,7 +3987,7 @@ function kwList(c){
   if(c.fit) add('fit',/Khỏe \d+|Fit \d+/,(__E?'Fit: each time you heal LP, this monster permanently gains the ATK written on the card.':'Khỏe: mỗi lần bạn hồi điểm gốc, quái này được cộng vĩnh viễn số Công ghi trên lá.'));
   if(c.el==='tx') add('trp',/cuốc|trips?\b/,(__E?'Trips: each time one of your Driver monsters changes lanes you get 1 trip. 3 trips: draw 1 card and gain 1 energy next turn.':'Cuốc: mỗi lần quái tộc Tài Xế của bạn đổi làn là 1 cuốc. Đủ 3 cuốc: rút 1 lá và lượt sau có thêm 1 năng lượng.'));
   if(c.el==='gv') add('cls',/[Hh]ọc trò|[Pp]upils?\b/,(__E?'Pupil: goes up 1 grade at the end of each turn, up to grade 5. Grades 2 and 3 give +200 ATK each, grades 4 and 5 give +400 ATK each.':'Học trò: cuối mỗi lượt tự lên 1 lớp, tối đa lớp 5. Lên lớp 2, 3 mỗi lớp +200 Công; lên lớp 4, 5 mỗi lớp +400 Công.'));
-  add('psn',/độc|poison/i,(__E?'Poison: stacks all game (up to ':'Độc: cộng dồn cả ván (tối đa ')+Game.PSN_MAX+(__E?'); at the end of each turn you lose LP equal to your poison.':'), cuối mỗi lượt mất điểm gốc bằng số độc đang mang.'));
+  add('psn',/độc|poison/i,(__E?'Poison: stacks all game; at the end of each turn you lose LP equal to your poison.':'Độc: cộng dồn cả ván, cuối mỗi lượt mất điểm gốc bằng số độc đang mang.'));
   return k;
 }
 function kwHTML(c){ const w=kwList(c).filter(k=>kwOpen===c.id+k.id)[0]; return w?'<p class="kw" role="status">'+w.x+'</p>':''; }
@@ -4936,7 +4936,7 @@ function renderLayer(){
       (__E?'<li>Flying: a flying monster hits LP directly over the opposing monster, unless that monster is on Guard. The opposing monster can only destroy it with higher ATK, and deals no extra damage.</li>':'<li>Bay: quái bay đánh thẳng vào điểm gốc qua đầu quái đối diện, trừ khi quái đối diện đang Thủ. Quái đối diện chỉ hủy được nó nếu Công cao hơn, và không gây thêm sát thương.</li>')+
       (__E?'<li>Elusive: cannot be targeted by the opponent\'s spells and effects. Flying and Elusive monsters dodge field-wide ATK reductions. Pierce: damage cannot be reduced or blocked.</li>':'<li>Lẩn: không bị phép và hiệu ứng của đối thủ nhắm tới. Quái Bay và quái Lẩn né được các hiệu ứng trừ Công lan cả sân. Xuyên giáp: sát thương không bị giảm hay chặn.</li>')+
       (__E?'<li>Daily quests: 3 quests each day for gold. Completing all 3 gives 1 free pack ticket.</li>':'<li>Nhiệm vụ hằng ngày: 3 nhiệm vụ mỗi ngày, thưởng vàng. Xong cả 3 được 1 vé mở gói miễn phí.</li>')+
-      (__E?'<li>Poison: stacks all game, up to ':'<li>Độc: cộng dồn cả ván, tối đa ')+Game.PSN_MAX+(__E?'. At the end of each turn, a poisoned player loses LP equal to their poison.</li>':'. Cuối mỗi lượt, người trúng độc mất điểm gốc bằng số độc đang mang.</li>')+
+      (__E?'<li>Poison: stacks all game. At the end of each turn, a poisoned player loses LP equal to their poison.</li>':'<li>Độc: cộng dồn cả ván. Cuối mỗi lượt, người trúng độc mất điểm gốc bằng số độc đang mang.</li>')+
       (__E?'</ol></div><button class="ghost" data-a="close">Close</button></div>':'</ol></div><button class="ghost" data-a="close">Đóng</button></div>');
   }
   layer.innerHTML='<div class="over" data-a="shade">'+h+'</div>'+(zoom?zoomHTML():''); const ntr=layer.querySelector('.trow'); if(ntr) ntr.scrollLeft=kx;
