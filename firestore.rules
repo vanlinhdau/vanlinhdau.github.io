@@ -8,15 +8,30 @@ service cloud.firestore {
     function secs(t) { return (request.time - t).seconds(); }
     function deckOk(d) { return d is list && d.size() == 15; }
 
+    // Giờ Việt Nam: số ngày và số phút trong ngày
+    function vnMs() { return request.time.toMillis() + 25200000; }
+    function vnDay() { return int(vnMs() / 86400000); }
+    function vnMin() { return int((vnMs() % 86400000) / 60000); }
+    function landOf(el) { return get(/databases/$(db)/documents/lands/$(el)).data; }
+    function held(el) { return exists(/databases/$(db)/documents/lands/$(el)); }
+    function gateAt(L, dn) { return L.get('gnd', 0) > 0 && dn >= L.get('gnd', 0) ? L.gnew : L.gate; }
+    function mine(x) { return x.uid == uid() || (x.gid != '' && uid() in gdoc(x.gid).mem); }
+
     match /users/{u} {
+      // born: lúc tạo tài khoản, chỉ ghi một lần. rw: số trận thắng hạng, tăng chậm
+      function bornOk() { let n = request.time.toMillis(); return D().born is int && ((D().born <= n + 60000 && D().born >= n - 600000) || (D().born == 1798736400000 && n < 1799082000000)); }
+      function extra() {
+        return (resource == null || !('born' in resource.data) ? (!('born' in D()) || bornOk()) : ('born' in D() && D().born == resource.data.born))
+          && (!('rw' in D()) || (D().rw is int && D().rw >= 0 && (resource == null || !('rw' in resource.data) ? D().rw <= 80 : D().rw <= resource.data.rw + 1 + secs(resource.data.t) / 60)));
+      }
       function shape() {
-        return D().keys().hasOnly(['name','save','gold','pts','wins','rev','t']) && D().save is string && D().save.size() < 60000
+        return extra() && D().keys().hasOnly(['name','save','gold','pts','wins','rev','t','born','rw']) && D().save is string && D().save.size() < 60000
           && D().gold is int && D().gold >= 0 && D().pts is int && D().pts >= 0 && now(D().t);
       }
       allow get: if me() && uid() == u;
       allow create: if me() && uid() == u && shape() && D().gold <= 20000 && D().pts <= 2000;
       allow update: if me() && uid() == u && shape()
-        && D().gold <= resource.data.gold + 1500 + secs(resource.data.t) * 2
+        && D().gold <= resource.data.gold + 2600 + secs(resource.data.t) * 2
         && D().pts <= resource.data.pts + 25 + secs(resource.data.t) / 2;
       match /log/{id} {
         allow get, list: if me() && uid() == u;
@@ -60,35 +75,71 @@ service cloud.firestore {
       }
     }
 
-    match /sieges/{k} {
-      function gateOk() {
-        return !exists(/databases/$(db)/documents/lands/$(D().el))
-          || get(/databases/$(db)/documents/lands/$(D().el)).data.gate == (request.time.hours() + 7) % 24;
+    // Đăng ký công vùng có chủ: chốt sổ 30 phút trước giờ mở cửa
+    match /sreg/{k} {
+      function open(L, dn) {
+        let d = vnDay();
+        let m = vnMin() - gateAt(L, d) * 60;
+        return (dn == d && m < -30 && L.get('cap', 0) != d) || (dn == d + 1 && m >= 60);
       }
-      function sg() { return me() && D().uid == uid() && k == D().el + '_' + uid() && now(D().t) && gateOk(); }
+      function lastOk(s, d) { return exists(/databases/$(db)/documents/sieges/$(s)) ? d.last == get(/databases/$(db)/documents/sieges/$(s)).data.t.toMillis() : d.last == 0; }
+      function acc(d) { let a = get(/databases/$(db)/documents/users/$(uid())).data; return a.born <= request.time.toMillis() - 86400000 && a.rw >= 3 && a.pts == d.pts; }
+      function gOk(d, L) { return d.gid == '' ? (d.g == false && (exists(/databases/$(db)/documents/gm/$(uid())) ? (gmOf(uid()).gid == '' ? true : !inGuild(gmOf(uid()).gid)) : true)) : (gmOf(uid()).gid == d.gid && inGuild(d.gid) && L.get('gid', '') != d.gid); }
+      function mk(d, L) {
+        return d.uid == uid() && k == d.el + '_' + string(d.dn) + '_' + d.uid && d.keys().hasOnly(['uid','name','el','dn','pts','last','gid','g','t'])
+          && d.name is string && d.name.size() <= 20 && now(d.t) && d.g is bool && L.uid != d.uid
+          && open(L, d.dn) && gOk(d, L) && lastOk(d.el + '_' + d.uid, d) && acc(d);
+      }
+      allow read: if me();
+      allow create: if me() && mk(D(), landOf(D().el));
+      allow delete: if me() && resource.data.uid == uid() && open(landOf(resource.data.el), resource.data.dn);
+    }
+    // Suất công: mỗi lần mở cửa 3 suất ở phút 0, 15, 30, và một trận bù ở phút 45
+    match /sgo/{k} {
+      function free(p, i, d) { return i == string(d.i) || !exists(/databases/$(db)/documents/sgo/$(p + i)) || get(/databases/$(db)/documents/sgo/$(p + i)).data.ru != d.ru; }
+      function regd(p, d) { let r = get(/databases/$(db)/documents/sreg/$(p + d.ru)).data; return r.g ? (r.gid == d.gid && uid() in gdoc(r.gid).mem) : (d.ru == uid() && d.gid == ''); }
+      function mk(d, L) {
+        let n = vnDay();
+        let m = vnMin() - gateAt(L, n) * 60 - d.i * 15;
+        let p = d.el + '_' + string(n) + '_';
+        return d.uid == uid() && d.i in [0, 1, 2, 3] && d.dn == n && k == p + string(d.i) && m >= 0 && m < 10
+          && d.keys().hasOnly(['uid','name','el','dn','i','ru','gid','r','t']) && d.name is string && d.name.size() <= 20 && d.r == '' && now(d.t)
+          && L.get('cap', 0) != n && free(p, '0', d) && free(p, '1', d) && free(p, '2', d) && regd(p, d);
+      }
+      allow read: if me();
+      allow create: if me() && mk(D(), landOf(D().el));
+      allow update: if me() && mine(resource.data) && resource.data.r == '' && D().r in ['w', 'l'] && now(D().rt)
+        && D().diff(resource.data).affectedKeys().hasOnly(['r', 'rt']);
+    }
+
+    match /sieges/{k} {
+      // Vùng có chủ: phải đang giữ một suất công. Vùng máy giữ: công thẳng
+      function seat() { let o = get(/databases/$(db)/documents/sgo/$(D().s)).data; return o.el == D().el && o.dn == vnDay() && o.r == '' && mine(o); }
+      function sg() { return me() && D().uid == uid() && D().keys().hasOnly(['uid','el','t','s']) && k == D().el + '_' + uid() && now(D().t) && (!held(D().el) || seat()); }
       allow get: if me() && resource.data.uid == uid();
       allow create: if sg();
       allow update: if sg() && request.time > resource.data.t + duration.value(18, 'h');
     }
 
     match /lands/{el} {
-      function shape() {
+      function shape(d) {
         return el in ['moc','moc2','hoa','hoa2','tho','tho2','thuy','thuy2','loi','loi2','kim','kim2','phong','phong2','duong','duong2','bang','bang2','doc','doc2','am','am2','so','dan']
-          && D().keys().hasOnly(['uid','name','deck','gate','since','gid','gname','team','gu','gn','d0','d1','d2']) && D().uid == uid()
-          && (!('gid' in D()) || (D().gid is string && uid() in gdoc(D().gid).mem && D().gname is string && D().gname.size() <= 16
-              && D().team is list && D().team.size() <= 5 && D().gu is list && D().gu.size() == 3 && D().gn is list && D().gn.size() == 3
-              && deckOk(D().d0) && deckOk(D().d1) && deckOk(D().d2))) && D().name is string && D().name.size() <= 20
-          && deckOk(D().deck) && D().gate is int && D().gate >= 0 && D().gate < 24;
+          && d.keys().hasOnly(['uid','name','deck','gate','since','gid','gname','team','gu','gn','d0','d1','d2','cap','gnew','gnd']) && d.uid == uid()
+          && (!('gid' in d) || (d.gid is string && uid() in gdoc(d.gid).mem && d.gname is string && d.gname.size() <= 16
+              && d.team is list && d.team.size() <= 5 && d.gu is list && d.gu.size() == 3 && d.gn is list && d.gn.size() == 3
+              && deckOk(d.d0) && deckOk(d.d1) && deckOk(d.d2))) && d.name is string && d.name.size() <= 20
+          && deckOk(d.deck) && d.gate is int && d.gate >= 0 && d.gate < 24 && d.get('cap', 0) is int
+          && d.get('gnew', 0) is int && d.get('gnew', 0) >= 0 && d.get('gnew', 0) < 24 && d.get('gnd', 0) is int;
       }
       function won() {
         let s = get(/databases/$(db)/documents/sieges/$(el + '_' + uid())).data;
         return secs(s.t) >= 90 && secs(s.t) <= 10800;
       }
       allow read: if me();
-      allow create: if me() && shape() && now(D().since) && won();
-      allow update: if me() && shape() && ((resource.data.uid != uid() && now(D().since) && won())
-        || (resource.data.uid == uid() && (now(D().since) || D().since == resource.data.since)));
-      allow delete: if me() && resource.data.uid == uid();
+      allow create: if me() && shape(D()) && now(D().since) && D().cap == vnDay() && won();
+      allow update: if me() && shape(D()) && ((resource.data.uid != uid() && now(D().since) && D().cap == vnDay() && resource.data.get('cap', 0) != vnDay() && won())
+        || (resource.data.uid == uid() && (now(D().since) || D().since == resource.data.since) && D().get('cap', 0) == resource.data.get('cap', 0)));
+      allow delete: if me() && (resource.data.uid == uid() || (resource.data.get('gid', '') != '' && gdoc(resource.data.gid).leader == uid()));
     }
     // Hội nhóm: gm/{uid} là phiếu chọn hội của từng người (mỗi người một phiếu, nên chỉ ở được một hội)
     function gdoc(g) { return get(/databases/$(db)/documents/guilds/$(g)).data; }
