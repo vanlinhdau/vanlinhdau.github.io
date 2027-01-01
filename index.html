@@ -1732,7 +1732,7 @@ const Game = (function () {
   m('b1', 'bang', (__E?'Penguin':'Chim Cánh Cụt'), '🐧', 800, (__E?'Battle damage you take in this lane is reduced by 200.':'Sát thương chiến đấu bạn nhận ở làn này giảm 200.'), { laneArmor: 200 });
   m('b2', 'bang', (__E?'Snow Fox':'Cáo Tuyết'), '🦊', 900, (__E?'On summon: freeze the opposing monster this turn.':'Ra sân: đóng băng quái đối diện trong lượt này.'), { onSummon: { k: 'freeze' } });
   m('b3', 'bang', (__E?'Polar Bear':'Gấu Trắng'), '🐻‍❄️', 1100, (__E?'Battle damage you take in this lane is reduced by 300.':'Sát thương chiến đấu bạn nhận ở làn này giảm 300.'), { laneArmor: 300 });
-  m('b4', 'bang', (__E?'Snowman':'Người Tuyết'), '⛄', 1100, (__E?'Hold 300.':'Trụ 300.'), { hold: 300 });
+  m('b4', 'bang', (__E?'Snowman':'Người Tuyết'), '⛄', 900, (__E?'Hold 300.':'Trụ 300.'), { hold: 300 });
   m('b5', 'bang', (__E?'Mammoth':'Voi Ma Mút'), '🦣', 1400, (__E?'Shatter 800: when it attacks a frozen monster it deals up to 800 to the opponent\'s LP (normally 300).':'Phá băng 800: đánh quái đang bị đóng băng thì gây tối đa 800 vào điểm gốc đối thủ (bình thường là 300).'), { shatter: 800 });
   s('b6', 'bang', (__E?'Freeze':'Đóng Băng'), '🧊', 2, (__E?'Freeze the opposing monster this turn.':'Đóng băng quái đối diện trong lượt này.'), { k: 'freeze' });
   s('b7', 'bang', (__E?'Ice Wall':'Tường Băng'), '🏔️', 1, (__E?'This turn, battle damage you take in this lane is reduced by 600.':'Lượt này sát thương chiến đấu bạn nhận ở làn này giảm 600.'), { k: 'wall', v: 600 });
@@ -1742,7 +1742,7 @@ const Game = (function () {
   m('b9', 'bang', (__E?'Ice Dragon':'Rồng Băng'), '🐲', 1300, (__E?'On summon: freeze the opposing monster this turn.':'Ra sân: đóng băng quái đối diện trong lượt này.'), { rare: true, onSummon: { k: 'freeze' } });
   s('b10', 'bang', (__E?'Ice Age':'Kỷ Băng Hà'), '❄️', 2, (__E?'Freeze all enemy monsters this turn.':'Đóng băng mọi quái đối thủ trong lượt này.'), { k: 'freezeAll' }, RR);
   m('b11', 'bang', (__E?'Snow Wolf':'Sói Tuyết'), '🐕', 1200, (__E?'Hold 300.':'Trụ 300.'), { rare: true, hold: 300 });
-  m('b13', 'bang', (__E?'Ice Queen':'Nữ Hoàng Băng'), '👸', 1000, (__E?'End of turn: the opposing monster is frozen for the whole next turn.':'Cuối lượt: quái đối diện bị đóng băng suốt lượt sau.'), { rare: true, endTurn: [{ k: 'freeze', v: 2 }] });
+  m('b13', 'bang', (__E?'Ice Queen':'Nữ Hoàng Băng'), '👸', 1100, (__E?'End of turn: the opposing monster is frozen for the whole next turn.':'Cuối lượt: quái đối diện bị đóng băng suốt lượt sau.'), { rare: true, endTurn: [{ k: 'freeze', v: 2 }] });
   s('b15', 'bang', (__E?'Ice Prison':'Băng Ngục'), '⛓️', 2, (__E?'Each turn: freeze the opposing monster.':'Mỗi lượt: đóng băng quái đối diện.'), { k: 'freeze' }, { dur: 2, rare: true });
   // ---------- ĐỘC: độc cộng dồn, cuối mỗi lượt người trúng độc mất điểm gốc bằng số độc ----------
   m('x1', 'doc', (__E?'Spiderling':'Nhện Con'), '🕷️', 700, (__E?'When destroyed: opponent +150 poison.':'Bị hủy: đối thủ +150 độc.'), { onDestroy: { k: 'poison', v: 150 } });
@@ -2450,7 +2450,7 @@ const Game = (function () {
   m('y15','yt',(__E?"Midwife":"Nữ Hộ Sinh"),'🤱',1200,(__E?"On summon: a Baby (500) appears in an empty adjacent lane, you heal 200 LP.":"Ra sân: Em Bé (500) xuất hiện ở một làn trống bên cạnh, bạn hồi 200 điểm gốc."), { cost: 3, rare: true, onSummon: [{ k: 'spawnSide', id: 'ye' }, { k: 'heal', v: 200 }] });
   m('y16','yt',(__E?"Hospital":"Bệnh Viện"),'🏥',1700,(__E?"End of turn: you heal 300 LP, cure all your poison, all your other monsters get +200 ATK.":"Cuối lượt: bạn hồi 300 điểm gốc, giải hết độc, mọi quái khác của bạn +200 Công."), { cost: 5, rare: true, boss: true, endTurn: [{ k: 'heal', v: 300 }, { k: 'detox', v: 1000 }, { k: 'growAll', v: 200 }] });
   m('y18','yt',(__E?"Stethoscope":"Ống Nghe"),'🩺',600,(__E?"On summon: examine 1 card in the opponent's hand.":"Ra sân: khám 1 lá trên tay đối thủ."), { cost: 1, onSummon: { k: 'exam', v: 1 } });
-  m('y19','yt',(__E?"Pharmacist":"Dược Sĩ"),'🧴',800,(__E?"On summon: you heal 300 LP and cure 300 poison.":"Ra sân: bạn hồi 300 điểm gốc, giải 300 độc."), { cost: 2, onSummon: [{ k: 'heal', v: 300 }, { k: 'detox', v: 300 }] });
+  m('y19','yt',(__E?"Pharmacist":"Dược Sĩ"),'🧴',1000,(__E?"On summon: you heal 300 LP and cure 300 poison.":"Ra sân: bạn hồi 300 điểm gốc, giải 300 độc."), { cost: 2, onSummon: [{ k: 'heal', v: 300 }, { k: 'detox', v: 300 }] });
   m('y20','yt',(__E?"Dentist":"Nha Sĩ"),'🦷',1100,(__E?"On summon: the opposing monster gets −200 ATK permanently.":"Ra sân: quái đối diện −200 Công vĩnh viễn."), { cost: 2, onSummon: { k: 'debuffPerm', v: 200 } });
   s('y21','yt',(__E?"Bandage":"Quấn Băng"),'🧻',1,(__E?"This turn your monster here cannot be destroyed and you take no damage in this lane.":"Lượt này quái ở làn này không bị hủy và bạn không nhận sát thương ở làn này."),{ k: 'fort' }, { cost: 1 });
   m('ye','yt',(__E?'Baby':'Em Bé'),'👶',500,(__E?'Fit 100.':'Khỏe 100.'), { token: true, cost: 1, fit: 100 });
@@ -2476,7 +2476,7 @@ const Game = (function () {
   s('z21','tx',(__E?"Refuel":"Đổ Xăng"),'🛢️',1,(__E?"Next turn you get 1 extra energy, you heal 200 LP.":"Lượt sau bạn có thêm 1 năng lượng, bạn hồi 200 điểm gốc."),[{ k: 'charge', v: 1 }, { k: 'heal', v: 200 }], { cost: 1 });
   m('g1','gv',(__E?"Little Pupil":"Học Trò Nhỏ"),'🧒',500,(__E?"Pupil.":"Học trò."), { cost: 1, pupil: true, endTurn: [{ k: 'classUp', v: 1 }] });
   m('g2','gv',(__E?"Student":"Học Sinh"),'🧑‍🎓',700,(__E?"Pupil. On summon: draw 1 card.":"Học trò. Ra sân: rút 1 lá."), { cost: 2, pupil: true, endTurn: [{ k: 'classUp', v: 1 }], onSummon: { k: 'drawN', v: 1 } });
-  m('g3','gv',(__E?"Lady Teacher":"Cô Giáo"),'👩‍🏫',900,(__E?"End of turn: your pupils in the two side lanes go up 1 more grade.":"Cuối lượt: học trò ở hai làn bên lên thêm 1 lớp."), { cost: 2, endTurn: [{ k: 'classNb', v: 1 }] });
+  m('g3','gv',(__E?"Lady Teacher":"Cô Giáo"),'👩‍🏫',1000,(__E?"End of turn: your pupils in the two side lanes go up 1 more grade.":"Cuối lượt: học trò ở hai làn bên lên thêm 1 lớp."), { cost: 2, endTurn: [{ k: 'classNb', v: 1 }] });
   m('g4','gv',(__E?"Teacher":"Thầy Giáo"),'👨‍🏫',1200,(__E?"End of turn: all your pupils get +200 ATK.":"Cuối lượt: mọi học trò của bạn +200 Công."), { cost: 3, endTurn: [{ k: 'pupilGrow', v: 200 }] });
   m('g5','gv',(__E?"Undergraduate":"Sinh Viên"),'🎒',1200,(__E?"Pupil. Hold 200.":"Học trò. Trụ 200."), { cost: 3, pupil: true, endTurn: [{ k: 'classUp', v: 1 }], hold: 200 });
   s('g6','gv',(__E?"Teach":"Giảng Bài"),'📖',1,(__E?"Your pupil in this lane goes up 2 grades.":"Học trò của bạn ở làn này lên 2 lớp."),{ k: 'classUp', v: 2 }, { cost: 1 });
@@ -2517,7 +2517,7 @@ const Game = (function () {
   m('y42','yt',(__E?"Researcher":"Nhà Nghiên Cứu"),'🧪',1200,(__E?"On summon: examine 1 card in the opponent's hand, deal 200 to the opponent's LP for each examined card they hold.":"Ra sân: khám 1 lá trên tay đối thủ, gây 200 vào điểm gốc đối thủ cho mỗi lá bị khám họ đang cầm."),{"cost": 3, "rare": true, "onSummon": [{"k": "exam", "v": 1}, {"k": "seenBurn", "v": 200}]});
   m('y43','yt',(__E?"Patient":"Bệnh Nhân"),'🤒',600,(__E?"Fit 200. On summon: you heal 100 LP.":"Khỏe 200. Ra sân: bạn hồi 100 điểm gốc."),{"cost": 1, "fit": 200, "onSummon": [{"k": "heal", "v": 100}]});
   m('y44','yt',(__E?"Surgery Robot":"Robot Mổ"),'🤖',1600,(__E?"Piercing. When it destroys a monster in battle: you heal 400 LP.":"Xuyên giáp. Hủy được quái trong trận: bạn hồi 400 điểm gốc."),{"cost": 4, "rare": true, "pierce": true, "onWin": [{"k": "heal", "v": 400}]});
-  m('y45','yt',(__E?"Volunteer":"Tình Nguyện Viên"),'🙋',1100,(__E?"On summon: block the next 300 poison you would take.":"Ra sân: chặn 300 độc sắp tới vào bạn."),{"cost": 2, "onSummon": [{"k": "vacc", "v": 300}]});
+  m('y45','yt',(__E?"Volunteer":"Tình Nguyện Viên"),'🙋',900,(__E?"On summon: block the next 300 poison you would take.":"Ra sân: chặn 300 độc sắp tới vào bạn."),{"cost": 2, "onSummon": [{"k": "vacc", "v": 300}]});
   m('y46','yt',(__E?"Receptionist":"Cô Lễ Tân"),'💁',800,(__E?"On summon: draw 1 card.":"Ra sân: rút 1 lá."),{"cost": 1, "onSummon": [{"k": "drawN", "v": 1}]});
   m('y47','yt',(__E?"Medicine Cart":"Xe Đẩy Thuốc"),'🛒',1000,(__E?"When it changes lanes: you heal 200 LP.":"Đổi làn: bạn hồi 200 điểm gốc."),{"cost": 2, "onMove": [{"k": "heal", "v": 200}]});
   m('y48','yt',(__E?"Bone Doctor":"Bác Sĩ Xương"),'🦴',1400,(__E?"When it destroys a monster in battle: all your other monsters get +100 ATK permanently.":"Hủy được quái trong trận: mọi quái khác của bạn +100 Công vĩnh viễn."),{"cost": 3, "onWin": [{"k": "growAll", "v": 100}]});
@@ -2607,7 +2607,7 @@ const Game = (function () {
   m('g36','gv',(__E?"History Teacher":"Thầy Dạy Sử"),'📜',1200,(__E?"On summon: return your strongest pupil from the graveyard to your hand.":"Ra sân: đưa học trò mạnh nhất từ mộ bài về tay bạn."),{"cost": 3, "rare": true, "onSummon": [{"k": "pupBack", "v": 1}]});
   m('g37','gv',(__E?"Tutor":"Gia Sư"),'🧑‍💻',800,(__E?"On summon: put 1 pupil from your deck into your hand.":"Ra sân: đưa 1 học trò từ chồng bài lên tay."),{"cost": 1, "onSummon": [{"k": "tutor", "v": 1}]});
   m('g38','gv',(__E?"School Cook":"Bác Cấp Dưỡng"),'🍲',1000,(__E?"End of turn: you heal 100 LP.":"Cuối lượt: bạn hồi 100 điểm gốc."),{"cost": 2, "endTurn": [{"k": "heal", "v": 100}]});
-  m('g39','gv',(__E?"Janitor":"Bác Lao Công"),'🧹',1100,(__E?"On summon: destroy the opponent's attack spell or lasting spell in this lane.":"Ra sân: phá phép tấn công hoặc phép duy trì đối thủ đặt ở làn này."),{"cost": 2, "onSummon": [{"k": "breakSpell"}]});
+  m('g39','gv',(__E?"Janitor":"Bác Lao Công"),'🧹',900,(__E?"On summon: destroy the opponent's attack spell or lasting spell in this lane.":"Ra sân: phá phép tấn công hoặc phép duy trì đối thủ đặt ở làn này."),{"cost": 2, "onSummon": [{"k": "breakSpell"}]});
   m('g40','gv',(__E?"School Bus":"Xe Đưa Đón"),'🚌',1400,(__E?"Cannot attack directly. On summon: draw 1 card.":"Không đánh thẳng được. Ra sân: rút 1 lá."),{"cost": 3, "noDirect": true, "onSummon": [{"k": "drawN", "v": 1}]});
   m('g41','gv',(__E?"Bookshelf":"Kệ Sách"),'📚',800,(__E?"Hold 300. When you use a spell in this lane: draw 1 card.":"Trụ 300. Bạn dùng phép ở làn này: rút 1 lá."),{"cost": 2, "hold": 300, "onSpell": [{"k": "drawN", "v": 1}]});
   m('g42','gv',(__E?"Globe":"Quả Địa Cầu"),'🌍',700,(__E?"On summon: if you have 1 or more pupils on the field: draw 1 card.":"Ra sân: nếu bạn có từ 1 học trò trên sân: rút 1 lá."),{"cost": 1, "onSummon": [{"k": "if", "c": "pup", "then": [{"k": "drawN", "v": 1}], "n": 1}]});
@@ -3891,7 +3891,7 @@ const BOSS={x:170,y:345,lp:8000,gold:500};
 function tStars(k){ return (prof.tour.stars[k]|0); }
 function regionOpen(el){ if(el===prof.starter||(!REG[prof.starter]&&el==='moc')) return true; return ADJ.some(a=>(a[0]===el&&tStars(a[1]+'-2')>0)||(a[1]===el&&tStars(a[0]+'-2')>0)); }
 // ----- Vận hành: version.json trên trang web giữ số bản mới nhất, lịch bảo trì và công tắc góp ý -----
-const VER=14; let SV=null, svReady=false, svAt=0, fbKind='bug', fbText='', fbBusy=false;
+const VER=15; let SV=null, svReady=false, svAt=0, fbKind='bug', fbText='', fbBusy=false;
 function dayOf(ms){ const d=new Date(ms+VNZ); return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate(); }
 function hm(ms){ const d=new Date(ms), p=x=>(x<10?'0':'')+x; return p(d.getHours())+':'+p(d.getMinutes()); }
 function checkVer(){ if(!NET||typeof fetch!=='function') return Promise.resolve();
