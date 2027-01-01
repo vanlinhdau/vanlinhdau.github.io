@@ -1,0 +1,168 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function D() { return request.resource.data; }
+    function now(f) { return f == request.time; }
+    function secs(t) { return (request.time - t).seconds(); }
+    function deckOk(d) { return d is list && d.size() == 15; }
+
+    match /users/{u} {
+      function shape() {
+        return D().keys().hasOnly(['name','save','gold','pts','wins','rev','t']) && D().save is string && D().save.size() < 60000
+          && D().gold is int && D().gold >= 0 && D().pts is int && D().pts >= 0 && now(D().t);
+      }
+      allow get: if me() && uid() == u;
+      allow create: if me() && uid() == u && shape() && D().gold <= 20000 && D().pts <= 2000;
+      allow update: if me() && uid() == u && shape()
+        && D().gold <= resource.data.gold + 1500 + secs(resource.data.t) * 2
+        && D().pts <= resource.data.pts + 25 + secs(resource.data.t) / 2;
+      match /log/{id} {
+        allow get, list: if me() && uid() == u;
+        allow create: if me() && uid() == u && D().keys().size() <= 32;
+      }
+    }
+
+    // Góp ý: chỉ ghi, mỗi tài khoản một góp ý mỗi 10 phút, không ai đọc được từ game (chủ game xem trong Firebase)
+    match /feedback/{k} {
+      allow create: if me() && k == uid() + '_' + string(int(request.time.toMillis() / 600000)) && now(D().t) && D().uid == uid()
+        && D().keys().hasOnly(['uid','name','kind','text','ver','t']) && D().name is string && D().name.size() <= 20
+        && D().kind in ['bug','bal','idea','other'] && D().text is string && D().text.size() >= 5 && D().text.size() <= 500 && D().ver is int;
+    }
+
+    match /queue/{u} {
+      allow read: if me();
+      allow create: if me() && uid() == u && now(D().t) && deckOk(D().deck);
+      allow update: if me() && (
+        (uid() == u && ((now(D().t) && deckOk(D().deck)) || D().diff(resource.data).affectedKeys().hasOnly(['open','m'])))
+        || (resource.data.open == true && D().open == false && D().diff(resource.data).affectedKeys().hasOnly(['open','m'])
+            && getAfter(/databases/$(db)/documents/pvp/$(D().m)).data.a == uid()
+            && getAfter(/databases/$(db)/documents/pvp/$(D().m)).data.b == u));
+      allow delete: if me() && uid() == u;
+    }
+
+    match /pvp/{mid} {
+      function inside() { return me() && (uid() == resource.data.a || uid() == resource.data.b); }
+      allow read: if inside();
+      allow create: if me() && D().a == uid() && D().b is string && D().b != uid() && now(D().t) && deckOk(D().ad) && deckOk(D().bd)
+        && (D().mode == 'rank' || (D().mode == 'siege' && (get(/databases/$(db)/documents/lands/$(D().el)).data.uid == D().b || D().b in get(/databases/$(db)/documents/lands/$(D().el)).data.gu)));
+      allow update: if inside() && (
+        (uid() == resource.data.a && D().diff(resource.data).affectedKeys().hasOnly(['ra','qa','open']))
+        || (uid() == resource.data.b && D().diff(resource.data).affectedKeys().hasOnly(['rb','qb'])));
+      // Nước đi: chỉ đọc được của đối thủ sau khi mình đã chốt nước cùng lượt, không sửa lại được
+      match /m/{k} {
+        function M() { return get(/databases/$(db)/documents/pvp/$(mid)).data; }
+        function side() { return uid() == M().a ? 'a' : uid() == M().b ? 'b' : 'x'; }
+        function part(i) { return k.split('_')[i]; }
+        allow get: if me() && side() != 'x' && (part(1) == side() || exists(/databases/$(db)/documents/pvp/$(mid)/m/$(part(0) + '_' + side())));
+        allow create: if me() && part(1) == side() && now(D().t) && D().s is string && D().s.size() < 2000 && D().n is string;
+      }
+    }
+
+    match /sieges/{k} {
+      function gateOk() {
+        return !exists(/databases/$(db)/documents/lands/$(D().el))
+          || get(/databases/$(db)/documents/lands/$(D().el)).data.gate == (request.time.hours() + 7) % 24;
+      }
+      function sg() { return me() && D().uid == uid() && k == D().el + '_' + uid() && now(D().t) && gateOk(); }
+      allow get: if me() && resource.data.uid == uid();
+      allow create: if sg();
+      allow update: if sg() && request.time > resource.data.t + duration.value(18, 'h');
+    }
+
+    match /lands/{el} {
+      function shape() {
+        return el in ['moc','moc2','hoa','hoa2','tho','tho2','thuy','thuy2','loi','loi2','kim','kim2','phong','phong2','duong','duong2','bang','bang2','doc','doc2','am','am2','so','dan']
+          && D().keys().hasOnly(['uid','name','deck','gate','since','gid','gname','team','gu','gn','d0','d1','d2']) && D().uid == uid()
+          && (!('gid' in D()) || (D().gid is string && uid() in gdoc(D().gid).mem && D().gname is string && D().gname.size() <= 16
+              && D().team is list && D().team.size() <= 5 && D().gu is list && D().gu.size() == 3 && D().gn is list && D().gn.size() == 3
+              && deckOk(D().d0) && deckOk(D().d1) && deckOk(D().d2))) && D().name is string && D().name.size() <= 20
+          && deckOk(D().deck) && D().gate is int && D().gate >= 0 && D().gate < 24;
+      }
+      function won() {
+        let s = get(/databases/$(db)/documents/sieges/$(el + '_' + uid())).data;
+        return secs(s.t) >= 90 && secs(s.t) <= 10800;
+      }
+      allow read: if me();
+      allow create: if me() && shape() && now(D().since) && won();
+      allow update: if me() && shape() && ((resource.data.uid != uid() && now(D().since) && won())
+        || (resource.data.uid == uid() && (now(D().since) || D().since == resource.data.since)));
+      allow delete: if me() && resource.data.uid == uid();
+    }
+    // Hội nhóm: gm/{uid} là phiếu chọn hội của từng người (mỗi người một phiếu, nên chỉ ở được một hội)
+    function gdoc(g) { return get(/databases/$(db)/documents/guilds/$(g)).data; }
+    function gmOf(u) { return get(/databases/$(db)/documents/gm/$(u)).data; }
+    function inGuild(g) { return exists(/databases/$(db)/documents/guilds/$(g)) && uid() in gdoc(g).mem; }
+    function slotOk(k, ms) {
+      let w = int(request.time.toMillis() / ms);
+      return k == uid() + '_' + string(w) || k == uid() + '_' + string(w - 1) || k == uid() + '_' + string(w + 1);
+    }
+    function msgOk(max) {
+      return D().uid == uid() && now(D().t) && D().name is string && D().name.size() <= 20
+        && D().text is string && D().text.size() >= 1 && D().text.size() <= max;
+    }
+
+    match /gm/{u} {
+      function shape() {
+        return D().keys().hasOnly(['gid','code','t']) && D().gid is string && D().gid.size() <= 12
+          && D().code is string && D().code.size() <= 8 && now(D().t);
+      }
+      allow get: if me() && uid() == u;
+      allow create: if me() && uid() == u && shape();
+      allow update: if me() && uid() == u && shape() && !inGuild(resource.data.gid);
+      allow delete: if me() && uid() == u && !inGuild(resource.data.gid);
+    }
+
+    match /guilds/{g} {
+      function added() { return D().mem.removeAll(resource.data.mem); }
+      function gone() { return resource.data.mem.removeAll(D().mem); }
+      function shape() {
+        return D().keys().hasOnly(['name','leader','mem','nm','tm','t']) && (!('tm' in D()) || D().tm is map) && D().name is string && D().name.size() >= 3 && D().name.size() <= 16
+          && D().leader is string && D().mem is list && D().mem.size() >= 1 && D().mem.size() <= 10 && D().leader in D().mem && D().nm is map;
+      }
+      allow read: if me();
+      allow create: if me() && g.size() == 6 && shape() && D().leader == uid() && D().mem == [uid()] && now(D().t) && gmOf(uid()).gid == g;
+      allow update: if me() && shape() && D().name == resource.data.name && D().t == resource.data.t && (
+        (uid() == resource.data.leader && (added().size() == 0 || (added().size() == 1 && gmOf(added()[0]).gid == g)))
+        || (uid() != resource.data.leader && D().leader == resource.data.leader && added().size() == 0 && gone() == [uid()] && D().get('tm', {}) == resource.data.get('tm', {}))
+        || (D().leader == resource.data.leader && gone().size() == 0 && added() == [uid()] && D().get('tm', {}) == resource.data.get('tm', {}) && gmOf(uid()).gid == g
+            && gmOf(uid()).code == get(/databases/$(db)/documents/guilds/$(g)/priv/k).data.code));
+      allow delete: if me() && uid() == resource.data.leader && resource.data.mem.size() == 1;
+
+      match /priv/{k} {
+        allow get: if me() && uid() in gdoc(g).mem;
+        allow create, update: if me() && k == 'k' && uid() == gdoc(g).leader && D().keys().hasOnly(['code']) && D().code is string && D().code.size() == 4;
+        allow delete: if me() && uid() == gdoc(g).leader;
+      }
+      match /req/{u} {
+        allow read: if me() && (uid() == u || uid() == gdoc(g).leader);
+        allow create: if me() && uid() == u && D().keys().hasOnly(['name','t']) && D().name is string && D().name.size() <= 20 && now(D().t) && gmOf(u).gid == g;
+        allow delete: if me() && (uid() == u || uid() == gdoc(g).leader);
+      }
+      match /chat/{k} {
+        allow read: if me() && uid() in gdoc(g).mem;
+        allow create: if me() && uid() in gdoc(g).mem && slotOk(k, 5000) && msgOk(200) && D().keys().hasOnly(['uid','name','text','t']);
+      }
+    }
+
+    // Công thành theo hội: mỗi cổng một phiếu, ai vào trước giữ cổng, chỉ người đó ghi được kết quả
+    match /gs/{k} {
+      allow get: if me();
+      allow create: if me() && D().uid == uid() && D().keys().hasOnly(['uid','name','gid','el','day','i','tm','deck','r','t'])
+        && D().gid is string && uid() in gdoc(D().gid).mem && D().el is string && D().day is string && D().i in [0, 1, 2]
+        && k == D().gid + '_' + D().el + '_' + D().day + '_' + string(D().i) && D().tm in ['a', 'b'] && D().r == ''
+        && D().name is string && D().name.size() <= 20 && deckOk(D().deck) && now(D().t);
+      allow update: if me() && resource.data.uid == uid() && D().diff(resource.data).affectedKeys().hasOnly(['r']) && D().r in ['w', 'l'];
+    }
+
+    // Chat thế giới: mỗi người một tin mỗi 30 giây, không sửa không xóa
+    match /wchat/{k} {
+      allow read: if me();
+      allow create: if me() && slotOk(k, 30000) && msgOk(100) && D().keys().hasOnly(['uid','name','text','g','t']) && D().g is string && D().g.size() <= 16;
+    }
+    match /reports/{k} {
+      allow create: if me() && D().uid == uid() && now(D().t) && D().keys().hasOnly(['uid','mid','who','text','t']) && D().text is string && D().text.size() <= 200;
+    }
+  }
+}
