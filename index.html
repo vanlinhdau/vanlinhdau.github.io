@@ -14,7 +14,7 @@
   --bg:#dfeae3; --felt:#cfe0d6; --panel:#fbfdfb; --ink:#18262a; --mute:#5d7072; --line:#a9c0b5;
   --seal:#b3261e; --seal-ink:#fff6ec; --gold:#b07d10;
   --kim:#66758a; --moc:#2c8a4b; --thuy:#1d62ad; --hoa:#e0561c; --tho:#8f5f24;
-  --am:#4b2e83; --duong:#d39100; --phong:#17998a; --loi:#c2185b; --bang:#3d9cc4; --doc:#6b8e23; --so:#3f51b5; --dan:#b8860b; --vo:#4a5458;
+  --am:#4b2e83; --duong:#d39100; --phong:#17998a; --loi:#c2185b; --bang:#3d9cc4; --doc:#6b8e23; --so:#3f51b5; --dan:#b8860b; --yt:#3fa887; --tx:#e07a00; --gv:#8a5a9e; --vo:#4a5458;
   --up:#1f8a3f; --down:#c0291f;
   --display:'Bungee','Be Vietnam Pro',system-ui,sans-serif;
   --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -28,7 +28,7 @@ button:disabled{cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column}
 .el-kim{--el:var(--kim)} .el-moc{--el:var(--moc)} .el-thuy{--el:var(--thuy)} .el-hoa{--el:var(--hoa)} .el-tho{--el:var(--tho)}
-.el-am{--el:var(--am)} .el-duong{--el:var(--duong)} .el-phong{--el:var(--phong)} .el-loi{--el:var(--loi)} .el-bang{--el:var(--bang)} .el-doc{--el:var(--doc)} .el-so{--el:var(--so)} .el-dan{--el:var(--dan)} .el-vo{--el:var(--vo)}
+.el-am{--el:var(--am)} .el-duong{--el:var(--duong)} .el-phong{--el:var(--phong)} .el-loi{--el:var(--loi)} .el-bang{--el:var(--bang)} .el-doc{--el:var(--doc)} .el-so{--el:var(--so)} .el-dan{--el:var(--dan)} .el-yt{--el:var(--yt)} .el-tx{--el:var(--tx)} .el-gv{--el:var(--gv)} .el-vo{--el:var(--vo)}
 
 /* ----- Sảnh ----- */
 .home{padding:20px 16px 16px;display:flex;flex-direction:column;gap:14px;min-height:100%;overflow-y:auto}
@@ -170,6 +170,10 @@ html[lang=en] .pick b{font-size:14px}
 .dfb{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:#35566f;color:#fff;font-size:10.5px;font-weight:700;border-radius:8px;padding:1px 7px;white-space:nowrap;z-index:2;pointer-events:none}
 .field.top .dfb,.field.flip .dfb{bottom:auto;top:-6px}
 .synb{position:absolute;top:-7px;left:-4px;background:var(--gold);color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:1px 5px;z-index:2;pointer-events:none;white-space:nowrap}
+.clb{position:absolute;top:-7px;right:-4px;background:var(--gv);color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:1px 5px;z-index:2;pointer-events:none;white-space:nowrap}
+.badge.trp{background:var(--tx)}
+.hc{position:relative}
+.snb{position:absolute;top:-5px;right:-3px;background:#fff;border:1.5px solid var(--yt);border-radius:10px;font-size:10px;line-height:18px;width:18px;text-align:center;pointer-events:none}
 .skb{position:absolute;top:-7px;left:50%;transform:translateX(-50%);background:var(--seal);color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:1px 6px;z-index:3;pointer-events:none;white-space:nowrap;max-width:110%;overflow:hidden;text-overflow:ellipsis}
 .act.hl2{border-color:var(--seal);color:var(--seal)}
 .acts{display:flex;flex-direction:column;gap:5px;flex:none}
@@ -624,6 +628,9 @@ i.bk.bk-void,.card.cback.bk-void{background:conic-gradient(from 0deg,#111,#6b3fa
 .art-l16{--art:url(img/efc4a81331.webp)}
 .art-b16{--art:url(img/5bde1acd64.webp)}
 .art-x16{--art:url(img/c33eb21ce1.webp)}
+.art-y16{--art:url(img/2bed0124c3.webp)}
+.art-z16{--art:url(img/af8019eace.webp)}
+.art-g16{--art:url(img/9fc6617496.webp)}
 .art-k18{--art:url(img/957bbd9e8d.webp)}
 .art-k19{--art:url(img/075ad58846.webp)}
 .art-k20{--art:url(img/5bdfceab1e.webp)}
@@ -1145,6 +1152,64 @@ i.bk.bk-void,.card.cback.bk-void{background:conic-gradient(from 0deg,#111,#6b3fa
 .art-cy{--art:url(img/eb0249be85.webp)}
 .art-cz{--art:url(img/50b7ad3397.webp)}
 .art-c9{--art:url(img/7c998c817c.webp)}
+.art-y1{--art:url(img/9d6be9a841.webp)}
+.art-y2{--art:url(img/c44fd6c4f3.webp)}
+.art-y3{--art:url(img/3beaa2cf51.webp)}
+.art-y4{--art:url(img/86dba21dd4.webp)}
+.art-y5{--art:url(img/06a84a894f.webp)}
+.art-y6{--art:url(img/0480e0b47c.webp)}
+.art-y7{--art:url(img/e34bd266e9.webp)}
+.art-y8{--art:url(img/e7dc65d426.webp)}
+.art-y9{--art:url(img/a24b4c2f17.webp)}
+.art-y10{--art:url(img/6e2b7bbf08.webp)}
+.art-y11{--art:url(img/3d04e2fd7e.webp)}
+.art-y12{--art:url(img/6e6ed0c0dd.webp)}
+.art-y13{--art:url(img/9b3607004f.webp)}
+.art-y14{--art:url(img/4490d91811.webp)}
+.art-y15{--art:url(img/447c6194ac.webp)}
+.art-y18{--art:url(img/dc036ba55a.webp)}
+.art-z1{--art:url(img/3765250f5d.webp)}
+.art-z2{--art:url(img/08eebc3bd6.webp)}
+.art-z3{--art:url(img/2f65c71c92.webp)}
+.art-z4{--art:url(img/8686129937.webp)}
+.art-z5{--art:url(img/a979decf15.webp)}
+.art-z6{--art:url(img/ab5f2601ae.webp)}
+.art-z7{--art:url(img/31f4decdf9.webp)}
+.art-z8{--art:url(img/e09e8af4e4.webp)}
+.art-z9{--art:url(img/b4f6ff6378.webp)}
+.art-z10{--art:url(img/ac88de6faa.webp)}
+.art-z11{--art:url(img/2a431066c7.webp)}
+.art-z12{--art:url(img/09957598d6.webp)}
+.art-z13{--art:url(img/40cd108199.webp)}
+.art-z14{--art:url(img/097a7bfb27.webp)}
+.art-z15{--art:url(img/a6dc19fc08.webp)}
+.art-z18{--art:url(img/00bead695e.webp)}
+.art-g1{--art:url(img/86facce079.webp)}
+.art-g2{--art:url(img/9756c439a8.webp)}
+.art-g3{--art:url(img/554d32dde4.webp)}
+.art-g4{--art:url(img/b58f21b5d3.webp)}
+.art-g5{--art:url(img/7cb0f6255f.webp)}
+.art-g7{--art:url(img/e0199ea50c.webp)}
+.art-g8{--art:url(img/a59e299920.webp)}
+.art-g9{--art:url(img/400d897e02.webp)}
+.art-g10{--art:url(img/1af56d53df.webp)}
+.art-g11{--art:url(img/3ccb5b5257.webp)}
+.art-g12{--art:url(img/b251c69a4a.webp)}
+.art-g13{--art:url(img/f7de747139.webp)}
+.art-g14{--art:url(img/6c648583dc.webp)}
+.art-g15{--art:url(img/ddf13323fc.webp)}
+.art-g18{--art:url(img/9e6f87b210.webp)}
+.art-ye{--art:url(img/1cfa03cbbb.webp)}
+.art-y19{--art:url(img/f2cc73e9f4.webp)}
+.art-y20{--art:url(img/dc8ecdac87.webp)}
+.art-y21{--art:url(img/a167dc8341.webp)}
+.art-z19{--art:url(img/633082c60a.webp)}
+.art-z20{--art:url(img/c45932e5d3.webp)}
+.art-z21{--art:url(img/dcce5d446f.webp)}
+.art-g19{--art:url(img/6c6e82685e.webp)}
+.art-g20{--art:url(img/691d55a096.webp)}
+.art-g21{--art:url(img/5fb0a5e09e.webp)}
+.art-g6{--art:url(img/2c6587e6c5.webp)}
 .mapart{background-image:url(img/99678a828f.webp)}
 </style>
 </head>
@@ -1159,7 +1224,7 @@ i.bk.bk-void,.card.cback.bk-void{background:conic-gradient(from 0deg,#111,#6b3fa
 <div id="layer"></div>
 
 <script src="net.js?v=5a0a45bb"></script>
-<script>window.ARTIDS='k16 m16 t16 h16 o16 a16 d16 p16 l16 b16 x16 k1 k2 k3 k4 k5 k6 k7 k8 k9 k10 k11 k12 k13 k14 k15 m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 hx h12 h13 h14 h15 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11 o12 o13 o14 o15 o17 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a17 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d17 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b17 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13 v14 v15 k18 k19 k20 k21 k22 k23 k24 k25 m18 m19 m20 m21 m22 m23 m24 m25 t18 t19 t20 t21 t22 t23 t24 t25 h18 h19 h20 h21 h22 h23 h24 h25 o18 o19 o20 o21 o22 o23 o24 o25 a18 a19 a20 a21 a22 a23 a24 a25 d18 d19 d20 d21 d22 d23 d24 d25 p18 p19 p20 p21 p22 p23 p24 p25 l18 l19 l20 l21 l22 l23 l24 l25 b18 b19 b20 b21 b22 b23 b24 b25 x18 x19 x20 x21 x22 x23 x24 x25 my k26 k27 k28 k29 m26 m27 m28 m29 t26 t27 t28 t29 h26 h27 h28 h29 o26 o27 o28 o29 a26 a27 a28 a29 d26 d27 d28 d29 p26 p27 p28 p29 l26 l27 l28 l29 b26 b27 b28 b29 x26 x27 x28 x29 k30 k31 k32 k33 k34 k35 k36 k37 k38 k39 m30 m31 m32 m33 m34 m35 m36 m37 m38 m39 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 o30 o31 o32 o33 o34 o35 o36 o37 o38 o39 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 d30 d31 d32 d33 d34 d35 d36 d37 d38 d39 p30 p31 p32 p33 p34 p35 p36 p37 p38 p39 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 b30 b31 b32 b33 b34 b35 b36 b37 b38 b39 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 k40 k41 k42 k43 k44 k45 k46 k47 k48 k49 k50 k51 k52 k53 k54 k55 k56 k57 k58 k59 m40 m41 m42 m43 m44 m45 m46 m47 m48 m49 m50 m51 m52 m53 m54 m55 m56 m57 m58 m59 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 o40 o41 o42 o43 o44 o45 o46 o47 o48 o49 o50 o51 o52 o53 o54 o55 o56 o57 o58 o59 a40 a41 a42 a43 a44 a45 a46 a47 a48 a49 a50 a51 a52 a53 a54 a55 a56 a57 a58 a59 d40 d41 d42 d43 d44 d45 d46 d47 d48 d49 d50 d51 d52 d53 d54 d55 d56 d57 d58 d59 p40 p41 p42 p43 p44 p45 p46 p47 p48 p49 p50 p51 p52 p53 p54 p55 p56 p57 p58 p59 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 b40 b41 b42 b43 b44 b45 b46 b47 b48 b49 b50 b51 b52 b53 b54 b55 b56 b57 b58 b59 x40 x41 x42 x43 x44 x45 x46 x47 x48 x49 x50 x51 x52 x53 x54 x55 x56 x57 x58 x59 n1 n2 n3 n4 n5 n6 n7 n8 n9 n10 n11 n12 n13 n14 n15 n16 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 c1 c2 c3 c4 c5 c6 c7 c8 c10 c11 c12 c13 c14 c15 c16 c18 c19 c20 c21 c22 c23 c24 c25 c26 c27 c28 c29 cy cz c9';</script>
+<script>window.ARTIDS='k16 m16 t16 h16 o16 a16 d16 p16 l16 b16 x16 y16 z16 g16 k1 k2 k3 k4 k5 k6 k7 k8 k9 k10 k11 k12 k13 k14 k15 m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 hx h12 h13 h14 h15 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11 o12 o13 o14 o15 o17 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a17 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d17 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b17 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13 v14 v15 k18 k19 k20 k21 k22 k23 k24 k25 m18 m19 m20 m21 m22 m23 m24 m25 t18 t19 t20 t21 t22 t23 t24 t25 h18 h19 h20 h21 h22 h23 h24 h25 o18 o19 o20 o21 o22 o23 o24 o25 a18 a19 a20 a21 a22 a23 a24 a25 d18 d19 d20 d21 d22 d23 d24 d25 p18 p19 p20 p21 p22 p23 p24 p25 l18 l19 l20 l21 l22 l23 l24 l25 b18 b19 b20 b21 b22 b23 b24 b25 x18 x19 x20 x21 x22 x23 x24 x25 my k26 k27 k28 k29 m26 m27 m28 m29 t26 t27 t28 t29 h26 h27 h28 h29 o26 o27 o28 o29 a26 a27 a28 a29 d26 d27 d28 d29 p26 p27 p28 p29 l26 l27 l28 l29 b26 b27 b28 b29 x26 x27 x28 x29 k30 k31 k32 k33 k34 k35 k36 k37 k38 k39 m30 m31 m32 m33 m34 m35 m36 m37 m38 m39 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 o30 o31 o32 o33 o34 o35 o36 o37 o38 o39 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 d30 d31 d32 d33 d34 d35 d36 d37 d38 d39 p30 p31 p32 p33 p34 p35 p36 p37 p38 p39 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 b30 b31 b32 b33 b34 b35 b36 b37 b38 b39 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 k40 k41 k42 k43 k44 k45 k46 k47 k48 k49 k50 k51 k52 k53 k54 k55 k56 k57 k58 k59 m40 m41 m42 m43 m44 m45 m46 m47 m48 m49 m50 m51 m52 m53 m54 m55 m56 m57 m58 m59 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 o40 o41 o42 o43 o44 o45 o46 o47 o48 o49 o50 o51 o52 o53 o54 o55 o56 o57 o58 o59 a40 a41 a42 a43 a44 a45 a46 a47 a48 a49 a50 a51 a52 a53 a54 a55 a56 a57 a58 a59 d40 d41 d42 d43 d44 d45 d46 d47 d48 d49 d50 d51 d52 d53 d54 d55 d56 d57 d58 d59 p40 p41 p42 p43 p44 p45 p46 p47 p48 p49 p50 p51 p52 p53 p54 p55 p56 p57 p58 p59 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 b40 b41 b42 b43 b44 b45 b46 b47 b48 b49 b50 b51 b52 b53 b54 b55 b56 b57 b58 b59 x40 x41 x42 x43 x44 x45 x46 x47 x48 x49 x50 x51 x52 x53 x54 x55 x56 x57 x58 x59 n1 n2 n3 n4 n5 n6 n7 n8 n9 n10 n11 n12 n13 n14 n15 n16 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 c1 c2 c3 c4 c5 c6 c7 c8 c10 c11 c12 c13 c14 c15 c16 c18 c19 c20 c21 c22 c23 c24 c25 c26 c27 c28 c29 cy cz c9 y1 y2 y3 y4 y5 y6 y7 y8 y9 y10 y11 y12 y13 y14 y15 y18 z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15 z18 g1 g2 g3 g4 g5 g7 g8 g9 g10 g11 g12 g13 g14 g15 g18 ye y19 y20 y21 z19 z20 z21 g19 g20 g21 g6';</script>
 <script>
 var __E=(function(){try{var m=/[?&]lang=(en|vi)\b/.exec(location.search);if(m){localStorage.setItem('vld-lang',m[1]);history.replaceState(null,'',location.pathname);}return localStorage.getItem('vld-lang')==='en'}catch(e){return false}})();
 if(__E){document.documentElement.lang='en';document.title='Myriad Spirits';var _h=document.querySelector('#home h1');if(_h)_h.innerHTML='Myriad <span>Spirits</span>';var _l=document.querySelector('.lead');if(_l)_l.textContent='Three lanes, about six turns a game. Count your energy, read the face-down cards, press FIGHT. Win gold, open packs, climb the tower.';}
@@ -1394,6 +1459,7 @@ const Game = (function () {
   s('a17', 'am', (__E?'Offering':'Tế Lễ'), '🕯️', 1, (__E?'Destroy your monster in this lane: next turn you get 2 extra energy.':'Hủy quái của bạn ở làn này: lượt sau bạn có thêm 2 năng lượng.'), { k: 'tribute', v: 2 });
   // Kỹ năng của Trùm: dùng một lần mỗi ván, từ lượt sau khi Trùm ra sân
   const SKILL = {
+
     n16: { name: (__E?'Change the Trigram':'Đổi Quẻ'), cost: 2, text: (__E?'permanently swap ATK with the opposing monster':'hoán đổi Công với quái đối diện, vĩnh viễn'), eff: { k: 'swapAtk' } },
     c16: { name: (__E?'Touch of Lead':'Điểm Chì'), cost: 2, text: (__E?'turn the opposing monster into a Lead Lump (400) if its ATK is 1200 or less':'biến quái đối diện thành Cục Chì (400) nếu Công từ 1200 trở xuống'), eff: { k: 'transmuteOpp', id: 'cz', max: 1200 } },
     k16: { name: (__E?'One Slash':'Nhất Trảm'), cost: 2, text: (__E?'destroy the enemy monster with the lowest ATK':'hủy quái có Công thấp nhất bên đối thủ'), eff: { k: 'destroyWeakest' } },
@@ -1409,12 +1475,16 @@ const Game = (function () {
     x16: { name: (__E?'Deadly Venom':'Kịch Độc'), cost: 2, text: (__E?'opponent +400 poison':'đối thủ +400 độc'), eff: { k: 'poison', v: 400 } },
   };
   for (const id in SKILL) if (C[id]) C[id].skill = SKILL[id];
-  const SYN = 100, BOOST = { buffTmp: 1, buffPerm: 1, heal: 1, burn: 1, debuffTmp: 1, debuffPerm: 1, debuffAll: 1, drain: 1, poison: 1, wall: 1, buffAllTmp: 1, buffNeighbors: 1, growAll: 1, zap: 1, grow: 1 };
-  const BOSSES = { kim: 'k16', moc: 'm16', thuy: 't16', hoa: 'h16', tho: 'o16', am: 'a16', duong: 'd16', phong: 'p16', loi: 'l16', bang: 'b16', doc: 'x16', so: 'n16', dan: 'c16' };
+  const TRIPS = 3, CLS_MAX = 5, CLS_ATK = 200, CLS_TOP = 400, EXAM_ATK = 300;
+  const SYN = 100, BOOST = { buffTmp: 1, buffPerm: 1, heal: 1, burn: 1, debuffTmp: 1, debuffPerm: 1, debuffAll: 1, drain: 1, poison: 1, wall: 1, buffAllTmp: 1, buffNeighbors: 1, growAll: 1, zap: 1, grow: 1, drive: 1, pupilTmp: 1 };
+  const BOSSES = { kim: 'k16', moc: 'm16', thuy: 't16', hoa: 'h16', tho: 'o16', am: 'a16', duong: 'd16', phong: 'p16', loi: 'l16', bang: 'b16', doc: 'x16', so: 'n16', dan: 'c16', yt: 'y16', tx: 'z16', gv: 'g16' };
   const SUPPORT = { bang: 'b17', tho: 'o17', duong: 'd17', am: 'a17' };
   // Nhịp chơi từng tộc: nhanh = dồn sát thương sớm, chậm = thủ và câu giờ chờ Trùm
-  const STYLE = { hoa: 'fast', phong: 'fast', kim: 'mid', loi: 'mid', thuy: 'mid', moc: 'mid', doc: 'mid', so: 'mid', dan: 'mid', bang: 'slow', tho: 'slow', duong: 'slow', am: 'slow' };
+  const STYLE = { hoa: 'fast', phong: 'fast', kim: 'mid', loi: 'mid', thuy: 'mid', moc: 'mid', doc: 'mid', so: 'mid', dan: 'mid', gv: 'mid', tx: 'fast', yt: 'slow', bang: 'slow', tho: 'slow', duong: 'slow', am: 'slow' };
   const PLAN = {
+    yt: (__E?'Soak damage, then strike back. Examine cards to weaken them, keep healing so Fit monsters grow, then finish with Discharge.':'Lì đòn rồi phản công. Khám để làm yếu lá địch, hồi liên tục cho quái Khỏe mạnh dần, cuối ván dùng Xuất Viện dứt điểm.'),
+    tx: (__E?'Fast. Change lanes to dodge big monsters and collect trips; every 3 trips gives a card and energy. Finish with Supercar and Overtake.':'Đánh nhanh. Đổi làn để né quái to và gom cuốc, đủ 3 cuốc thì có thêm bài và năng lượng, Siêu Xe Vượt Mặt kết liễu.'),
+    gv: (__E?'Grow, then burst. Play pupils early, raise their grades with Lady Teacher and Teach, then finish with Graduate.':'Nuôi lớn rồi bùng nổ. Ra học trò sớm, Cô Giáo và Giảng Bài cho lên lớp nhanh, lớp cao thì Tốt Nghiệp dứt điểm.'),
     hoa: (__E?'Fast. Flood the field with cheap monsters from turn 1, call the Fire God on turn 3, and finish before the fire burns out.':'Đánh nhanh. Rải quái rẻ từ lượt 1, lượt 3 gọi Hỏa Thần, dồn sát thương kết thúc trước khi lửa tàn.'),
     phong: (__E?'Fast. Flying monsters strike over the enemy\'s heads; the Wind God is both Flying and Elusive for the finish.':'Đánh nhanh. Quái Bay đánh thẳng qua đầu đối thủ, Phong Thần vừa Bay vừa Lẩn để kết liễu.'),
     kim: (__E?'Mid-paced. Cut down weak monsters to hold the field; the Sword Saint destroys one more and grows with every kill.':'Nhịp vừa. Chém quái yếu để giữ sân, Kiếm Thánh ra là hủy thêm một quái rồi càng đánh càng mạnh.'),
@@ -1429,7 +1499,7 @@ const Game = (function () {
     duong: (__E?'Stall. Heal and keep your monsters alive; the Sun God powers up the whole team every turn.':'Câu giờ. Hồi máu và giữ quái sống; Thái Dương Thần mỗi lượt cường hóa cả đội.'),
     am: (__E?'Stall. Drain life and let strong monsters fall to the graveyard; the King of Hell calls the 2 strongest back at once.':'Câu giờ. Hút máu, để quái mạnh xuống mộ; Diêm Vương gọi 2 quái mạnh nhất trở lại cùng lúc.'),
   };
-  const NEW_ELS = ['am', 'duong', 'phong', 'loi', 'bang', 'doc', 'so', 'dan', 'vo'], PFX = { am: 'a', duong: 'd', phong: 'p', loi: 'l', bang: 'b', doc: 'x', so: 'n', dan: 'c', vo: 'v' };
+  const NEW_ELS = ['am', 'duong', 'phong', 'loi', 'bang', 'doc', 'so', 'dan', 'yt', 'tx', 'gv', 'vo'], PFX = { yt: 'y', tx: 'z', gv: 'g', am: 'a', duong: 'd', phong: 'p', loi: 'l', bang: 'b', doc: 'x', so: 'n', dan: 'c', vo: 'v' };
   const MORE = { kim: ['k12', 'k14'], moc: ['m12', 'm14'], thuy: ['t12', 't14'], hoa: ['h12', 'h14'], tho: ['o12', 'o14'] };
   const RARES = { kim: ['k9', 'k10', 'k11', 'k13', 'k15'], moc: ['m9', 'm10', 'm11', 'm13', 'm15'], thuy: ['t9', 't10', 't11', 't13', 't15'], hoa: ['h9', 'h10', 'h11', 'h13', 'h15'], tho: ['o9', 'o10', 'o11', 'o13', 'o15'] };
 
@@ -2027,6 +2097,68 @@ const Game = (function () {
   s('x59', 'doc', (__E?"Necrosis":"Hoại Tử"), '🦠', 2, (__E?"Destroy the opposing monster if its current ATK is below its base ATK, opponent +100 poison.":"Hủy quái đối diện nếu Công hiện tại của nó thấp hơn Công gốc, đối thủ +100 độc."), [{"k": "destroyOppHurt"}, {"k": "poison", "v": 100}], {"cost": 3, "rare": true});
   // ----- hết đợt 5 -----
   // ----- Đợt 6: thay hiệu ứng, tên cho các lá trùng nhau (giữ nguyên mã lá) -----
+  m('y1','yt',(__E?"Nurse":"Y Tá"),'👩‍⚕️',700,(__E?"End of turn: you heal 100 LP and cure 100 poison.":"Cuối lượt: bạn hồi 100 điểm gốc, giải 100 độc."), { cost: 1, endTurn: [{ k: 'heal', v: 100 }, { k: 'detox', v: 100 }] });
+  m('y2','yt',(__E?"Doctor":"Bác Sĩ"),'🧑‍⚕️',900,(__E?"Fit 100. On summon: examine 1 card in the opponent's hand and cure 200 poison.":"Khỏe 100. Ra sân: khám 1 lá trên tay đối thủ, giải 200 độc."), { cost: 2, fit: 100, onSummon: [{ k: 'exam', v: 1 }, { k: 'detox', v: 200 }] });
+  m('y3','yt',(__E?"Orderly":"Hộ Lý"),'🧹',1000,(__E?"Fit 200.":"Khỏe 200."), { cost: 2, fit: 200 });
+  m('y4','yt',(__E?"Child Doctor":"Bác Sĩ Nhi"),'🧸',1100,(__E?"End of turn: you heal 200 LP.":"Cuối lượt: bạn hồi 200 điểm gốc."), { cost: 3, endTurn: [{ k: 'heal', v: 200 }] });
+  m('y5','yt',(__E?"Surgeon":"Bác Sĩ Mổ"),'😷',1400,(__E?"On kill: you heal 300 LP.":"Hủy được quái trong trận: bạn hồi 300 điểm gốc."), { cost: 3, onWin: { k: 'heal', v: 300 } });
+  s('y6','yt',(__E?"Take Medicine":"Uống Thuốc"),'💊',1,(__E?"You heal 600 LP and cure 300 poison.":"Bạn hồi 600 điểm gốc, giải 300 độc."),[{ k: 'heal', v: 600 }, { k: 'detox', v: 300 }], { cost: 1 });
+  s('y7','yt',(__E?"Give a Shot":"Tiêm Thuốc"),'💉',1,(__E?"Your monster in this lane gets +400 ATK this turn, you heal 200 LP and cure 300 poison.":"Quái của bạn ở làn này +400 Công trong lượt, bạn hồi 200 điểm gốc, giải 300 độc."),[{ k: 'buffTmp', v: 400 }, { k: 'heal', v: 200 }, { k: 'detox', v: 300 }], { cost: 1 });
+  s('y8','yt',(__E?"Discharge":"Xuất Viện"),'🏠',2,(__E?"Deal damage equal to half of all LP you have healed this game (up to 2000).":"Gây sát thương bằng một nửa số điểm gốc bạn đã hồi cả ván (tối đa 2000)."),{ k: 'healStrike', max: 2000 }, { cost: 3 });
+  m('y9','yt',(__E?"Ambulance":"Xe Cứu Thương"),'🚑',1300,(__E?"On summon: return your cheapest monster from the graveyard to your hand.":"Ra sân: đưa quái giá thấp nhất từ mộ bài về tay bạn."), { cost: 3, rare: true, onSummon: { k: 'recall' } });
+  s('y10','yt',(__E?"Rescue":"Cấp Cứu"),'🆘',3,(__E?"End of turn: if your monster slot here is empty, bring back your strongest monster destroyed this turn with half its ATK.":"Cuối lượt: nếu ô quái của bạn ở làn này trống, cứu quái mạnh nhất vừa bị hủy trong lượt trở lại với một nửa Công."),{ k: 'rescue' }, { cost: 2, rare: true });
+  m('y11','yt',(__E?"Emergency Room":"Phòng Cấp Cứu"),'🏨',1500,(__E?"When another of your monsters is destroyed: you heal 300 LP.":"Quái khác của bạn bị hủy: bạn hồi 300 điểm gốc."), { cost: 4, rare: true, onAlly: { k: 'heal', v: 300 } });
+  m('y12','yt',(__E?"Face Mask":"Khẩu Trang"),'🩹',700,(__E?"On summon: cure all your poison and curses, your monsters below base ATK regain up to 300.":"Ra sân: giải hết độc và lời nguyền cho bạn, quái của bạn đang thấp hơn Công gốc hồi lại tối đa 300."), { cost: 1, onSummon: { k: 'cleanse' } });
+  m('y13','yt',(__E?"Herbal Healer":"Thầy Thuốc Nam"),'🌿',1200,(__E?"End of turn: all your other monsters get +100 ATK.":"Cuối lượt: mọi quái khác của bạn +100 Công."), { cost: 3, rare: true, endTurn: [{ k: 'growAll', v: 100 }] });
+  s('y14','yt',(__E?"Examine":"Khám Bệnh"),'🩻',1,(__E?"Examine 2 cards in the opponent's hand, you heal 200 LP.":"Khám 2 lá trên tay đối thủ, bạn hồi 200 điểm gốc."),[{ k: 'exam', v: 2 }, { k: 'heal', v: 200 }], { cost: 1 });
+  m('y15','yt',(__E?"Midwife":"Nữ Hộ Sinh"),'🤱',1200,(__E?"On summon: a Baby (500) appears in an empty adjacent lane, you heal 200 LP.":"Ra sân: Em Bé (500) xuất hiện ở một làn trống bên cạnh, bạn hồi 200 điểm gốc."), { cost: 3, rare: true, onSummon: [{ k: 'spawnSide', id: 'ye' }, { k: 'heal', v: 200 }] });
+  m('y16','yt',(__E?"Hospital":"Bệnh Viện"),'🏥',1700,(__E?"End of turn: you heal 300 LP, cure all your poison, all your other monsters get +200 ATK.":"Cuối lượt: bạn hồi 300 điểm gốc, giải hết độc, mọi quái khác của bạn +200 Công."), { cost: 5, rare: true, boss: true, endTurn: [{ k: 'heal', v: 300 }, { k: 'detox', v: 1000 }, { k: 'growAll', v: 200 }] });
+  m('y18','yt',(__E?"Stethoscope":"Ống Nghe"),'🩺',600,(__E?"On summon: examine 1 card in the opponent's hand.":"Ra sân: khám 1 lá trên tay đối thủ."), { cost: 1, onSummon: { k: 'exam', v: 1 } });
+  m('y19','yt',(__E?"Pharmacist":"Dược Sĩ"),'🧴',800,(__E?"On summon: you heal 300 LP and cure 300 poison.":"Ra sân: bạn hồi 300 điểm gốc, giải 300 độc."), { cost: 2, onSummon: [{ k: 'heal', v: 300 }, { k: 'detox', v: 300 }] });
+  m('y20','yt',(__E?"Dentist":"Nha Sĩ"),'🦷',1100,(__E?"On summon: the opposing monster gets −200 ATK permanently.":"Ra sân: quái đối diện −200 Công vĩnh viễn."), { cost: 2, onSummon: { k: 'debuffPerm', v: 200 } });
+  s('y21','yt',(__E?"Bandage":"Quấn Băng"),'🧻',1,(__E?"This turn your monster here cannot be destroyed and you take no damage in this lane.":"Lượt này quái ở làn này không bị hủy và bạn không nhận sát thương ở làn này."),{ k: 'fort' }, { cost: 1 });
+  m('ye','yt',(__E?'Baby':'Em Bé'),'👶',500,(__E?'Fit 100.':'Khỏe 100.'), { token: true, cost: 1, fit: 100 });
+  m('z1','tx',(__E?"Bicycle":"Xe Đạp"),'🚲',800,(__E?"End of turn: moves to an empty adjacent lane.":"Cuối lượt: tự sang làn trống bên cạnh."), { cost: 1, endTurn: [{ k: 'drift' }] });
+  m('z2','tx',(__E?"Bike Taxi":"Xe Ôm"),'🛵',900,(__E?"On summon: you gain 1 trip.":"Ra sân: bạn có thêm 1 cuốc."), { cost: 2, onSummon: { k: 'trip', v: 1 } });
+  m('z3','tx',(__E?"Motorbike":"Xe Máy"),'🏍️',900,(__E?"When it changes lanes: +200 ATK permanently.":"Đổi làn: +200 Công vĩnh viễn."), { cost: 2, onMove: { k: 'grow', v: 200 } });
+  m('z4','tx',"Taxi",'🚕',1200,(__E?"When it changes lanes: the opposing monster gets −200 ATK permanently.":"Đổi làn: quái đối diện −200 Công vĩnh viễn."), { cost: 3, onMove: { k: 'debuffPerm', v: 200 } });
+  m('z5','tx',(__E?"Truck":"Xe Tải"),'🚚',1400,(__E?"Steadfast.":"Đứng vững."), { cost: 3, steadfast: true });
+  s('z6','tx',(__E?"Speed Up":"Tăng Tốc"),'🚀',1,(__E?"Your monster in this lane gets +500 ATK this turn.":"Quái của bạn ở làn này +500 Công trong lượt."),{ k: 'buffTmp', v: 500 }, { cost: 1 });
+  s('z7','tx',(__E?"Change Lanes":"Đổi Làn"),'↔️',1,(__E?"Your monster in this lane gets +200 ATK this turn and moves to an adjacent lane (vehicles can swap places).":"Quái của bạn ở làn này +200 Công trong lượt và sang làn bên cạnh (xe thì đổi chỗ được)."),{ k: 'drive', v: 200 }, { cost: 1 });
+  s('z8','tx',(__E?"Overtake":"Vượt Mặt"),'💨',1,(__E?"Your monster in this lane gains Flying this turn and gets +200 ATK this turn.":"Quái của bạn ở làn này được Bay lượt này và +200 Công trong lượt."),[{ k: 'giveFly' }, { k: 'buffTmp', v: 200 }], { cost: 2 });
+  m('z9','tx',"Shipper",'📦',900,(__E?"When it changes lanes: draw 1 card.":"Đổi làn: rút 1 lá."), { cost: 2, rare: true, onMove: { k: 'drawN', v: 1 } });
+  m('z10','tx',(__E?"Map":"Bản Đồ"),'🗺️',800,(__E?"While this is on the field: each lane change by your vehicles counts as 2 trips.":"Khi lá này ở trên sân: mỗi lần xe của bạn đổi làn được tính 2 cuốc."), { cost: 2, rare: true, tripPlus: 1 });
+  m('z11','tx',(__E?"Gas Station":"Cây Xăng"),'⛽',1000,(__E?"When your trips are complete: next turn you have 1 more energy.":"Đủ cuốc: lượt sau bạn có thêm 1 năng lượng nữa."), { cost: 3, rare: true, onTrips: { k: 'charge', v: 1 } });
+  m('z12','tx',(__E?"Helmet":"Mũ Bảo Hiểm"),'🪖',700,(__E?"When another of your monsters changes lanes: it gets +200 ATK this turn.":"Quái khác của bạn đổi làn: nó +200 Công trong lượt."), { cost: 1, moveBuff: 200 });
+  m('z13','tx',(__E?"Coach":"Xe Khách"),'🚌',1600,(__E?"When it changes lanes: deal 300 to the opponent's LP.":"Đổi làn: gây 300 vào điểm gốc đối thủ."), { cost: 4, rare: true, onMove: { k: 'burn', v: 300 } });
+  s('z14','tx',(__E?"Honk":"Bóp Còi"),'📢',1,(__E?"Push the opposing monster to an empty adjacent lane.":"Đẩy quái đối diện sang làn trống bên cạnh."),{ k: 'pushOpp' }, { cost: 1 });
+  m('z15','tx',(__E?"Regular Customer":"Khách Quen"),'🧳',1000,(__E?"When your trips are complete: +300 ATK permanently.":"Đủ cuốc: +300 Công vĩnh viễn."), { cost: 2, rare: true, onTrips: { k: 'grow', v: 300 } });
+  m('z16','tx',(__E?"Supercar":"Siêu Xe"),'🏎️',1900,(__E?"When it changes lanes: +300 ATK permanently and deal 200 to the opponent's LP.":"Đổi làn: +300 Công vĩnh viễn và gây 200 vào điểm gốc đối thủ."), { cost: 5, rare: true, boss: true, onMove: [{ k: 'grow', v: 300 }, { k: 'burn', v: 200 }] });
+  m('z18','tx',(__E?"Pothole":"Ổ Gà"),'🕳️',600,(__E?"The opposing monster cannot change lanes. On summon: the opposing monster gets −200 ATK permanently.":"Quái đối diện không dời làn được. Ra sân: quái đối diện −200 Công vĩnh viễn."), { cost: 1, blockMove: true, onSummon: { k: 'debuffPerm', v: 200 } });
+  m('z19','tx',(__E?"City Bus":"Xe Buýt"),'🚍',1200,(__E?"On summon: your monsters in the two side lanes get +200 ATK permanently.":"Ra sân: quái của bạn ở hai làn bên +200 Công vĩnh viễn."), { cost: 3, onSummon: { k: 'buffNeighbors', v: 200 } });
+  s('z20','tx',(__E?"Accept Trips":"Nhận Cuốc"),'📱',1,(__E?"You gain 2 trips.":"Bạn có thêm 2 cuốc."),{ k: 'trip', v: 2 }, { cost: 1 });
+  s('z21','tx',(__E?"Refuel":"Đổ Xăng"),'🛢️',1,(__E?"Next turn you get 1 extra energy, you heal 200 LP.":"Lượt sau bạn có thêm 1 năng lượng, bạn hồi 200 điểm gốc."),[{ k: 'charge', v: 1 }, { k: 'heal', v: 200 }], { cost: 1 });
+  m('g1','gv',(__E?"Little Pupil":"Học Trò Nhỏ"),'🧒',500,(__E?"Pupil.":"Học trò."), { cost: 1, pupil: true, endTurn: [{ k: 'classUp', v: 1 }] });
+  m('g2','gv',(__E?"Student":"Học Sinh"),'🧑‍🎓',700,(__E?"Pupil. On summon: draw 1 card.":"Học trò. Ra sân: rút 1 lá."), { cost: 2, pupil: true, endTurn: [{ k: 'classUp', v: 1 }], onSummon: { k: 'drawN', v: 1 } });
+  m('g3','gv',(__E?"Lady Teacher":"Cô Giáo"),'👩‍🏫',900,(__E?"End of turn: your pupils in the two side lanes go up 1 more grade.":"Cuối lượt: học trò ở hai làn bên lên thêm 1 lớp."), { cost: 2, endTurn: [{ k: 'classNb', v: 1 }] });
+  m('g4','gv',(__E?"Teacher":"Thầy Giáo"),'👨‍🏫',1200,(__E?"End of turn: all your pupils get +200 ATK.":"Cuối lượt: mọi học trò của bạn +200 Công."), { cost: 3, endTurn: [{ k: 'pupilGrow', v: 200 }] });
+  m('g5','gv',(__E?"Undergraduate":"Sinh Viên"),'🎒',1200,(__E?"Pupil. Hold 200.":"Học trò. Trụ 200."), { cost: 3, pupil: true, endTurn: [{ k: 'classUp', v: 1 }], hold: 200 });
+  s('g6','gv',(__E?"Teach":"Giảng Bài"),'📖',1,(__E?"Your pupil in this lane goes up 2 grades.":"Học trò của bạn ở làn này lên 2 lớp."),{ k: 'classUp', v: 2 }, { cost: 1 });
+  s('g7','gv',(__E?"Give a Test":"Kiểm Tra"),'📝',2,(__E?"The opposing monster gets −600 ATK this turn. The opponent cannot heal LP for 2 turns.":"Quái đối diện −600 Công trong lượt. Đối thủ không hồi điểm gốc được trong 2 lượt."),[{ k: 'debuffTmp', v: 600 }, { k: 'noheal', v: 2 }], { cost: 1 });
+  s('g8','gv',(__E?"Graduate":"Tốt Nghiệp"),'🎓',2,(__E?"Your pupil of grade 3 or higher in this lane graduates: deal damage equal to its ATK, then it goes to the bottom of your deck.":"Học trò từ lớp 3 của bạn ở làn này ra trường: gây sát thương bằng Công của nó, rồi nó về đáy chồng bài."),{ k: 'graduate', n: 3 }, { cost: 2 });
+  m('g9','gv',(__E?"Class Monitor":"Lớp Trưởng"),'🏅',900,(__E?"Pupil. When it goes up a grade: your other pupils get +100 ATK.":"Học trò. Khi lên lớp: học trò khác của bạn +100 Công."), { cost: 2, rare: true, pupil: true, endTurn: [{ k: 'classUp', v: 1 }], onClass: 100 });
+  s('g10','gv',(__E?"Revise":"Ôn Thi"),'📚',1,(__E?"All your pupils get +400 ATK this turn.":"Mọi học trò của bạn +400 Công trong lượt."),{ k: 'pupilTmp', v: 400 }, { cost: 2, rare: true });
+  m('g11','gv',(__E?"Parent":"Phụ Huynh"),'👪',1200,(__E?"When one of your pupils is destroyed: +400 ATK permanently.":"Học trò của bạn bị hủy: +400 Công vĩnh viễn."), { cost: 3, rare: true, onPupil: { k: 'grow', v: 400 } });
+  m('g12','gv',(__E?"Blackboard":"Bảng Đen"),'🖍️',700,(__E?"On summon: your strongest pupil goes up 1 grade.":"Ra sân: học trò mạnh nhất của bạn lên 1 lớp."), { cost: 1, onSummon: { k: 'classOne', v: 1 } });
+  m('g13','gv',(__E?"Top Student":"Học Sinh Giỏi"),'🥇',1100,(__E?"Pupil. Enters at grade 2. When destroyed: draw 1 card.":"Học trò. Ra sân đã là lớp 2. Bị hủy: rút 1 lá."), { cost: 3, rare: true, pupil: true, endTurn: [{ k: 'classUp', v: 1 }], cls: 2, onDestroy: { k: 'drawN', v: 1 } });
+  s('g14','gv',(__E?"Roll Call":"Điểm Danh"),'🙋',1,(__E?"Put 1 pupil from your deck into your hand, you heal 200 LP.":"Đưa 1 học trò từ chồng bài lên tay, bạn hồi 200 điểm gốc."),[{ k: 'tutor' }, { k: 'heal', v: 200 }], { cost: 1 });
+  m('g15','gv',(__E?"Scholar":"Tiến Sĩ"),'🧑‍🔬',1500,(__E?"On summon: +200 ATK permanently for each of your pupils on the field.":"Ra sân: +200 Công vĩnh viễn cho mỗi học trò của bạn trên sân."), { cost: 4, rare: true, onSummon: { k: 'pupilPer', v: 200 } });
+  m('g16','gv',(__E?"Headmaster":"Hiệu Trưởng"),'🏫',1800,(__E?"On summon: all your pupils go up 2 grades. End of turn: all your pupils get +100 ATK.":"Ra sân: mọi học trò của bạn lên 2 lớp. Cuối lượt: mọi học trò của bạn +100 Công."), { cost: 5, rare: true, boss: true, onSummon: { k: 'classAll', v: 2 }, endTurn: [{ k: 'pupilGrow', v: 100 }] });
+  m('g18','gv',(__E?"Deskmate":"Bạn Cùng Bàn"),'👫',800,(__E?"Pupil. Next to another pupil: +200 ATK.":"Học trò. Đứng cạnh học trò khác: +200 Công."), { cost: 2, pupil: true, endTurn: [{ k: 'classUp', v: 1 }], mate: 200 });
+  m('g19','gv',(__E?"School Drum":"Trống Trường"),'🥁',800,(__E?"End of turn: all your other monsters get +100 ATK.":"Cuối lượt: mọi quái khác của bạn +100 Công."), { cost: 2, endTurn: [{ k: 'growAll', v: 100 }] });
+  m('g20','gv',(__E?"School Guard":"Bác Bảo Vệ"),'👮',1300,(__E?"Your pupils next to it gain Elusive.":"Học trò đứng cạnh được Lẩn."), { cost: 3, guard: true });
+  s('g21','gv',(__E?"Write Lines":"Chép Phạt"),'✍️',2,(__E?"The opposing monster cannot attack or guard this turn (as if frozen).":"Quái đối diện không đánh, không thủ trong lượt này (như bị đóng băng)."),{ k: 'freeze' }, { cost: 2 });
+  for (const [id, k] of [['y16', { name: (__E?'Night Shift':'Trực Đêm'), cost: 2, text: (__E?'you heal 700 LP and cure all your poison and curses':'bạn hồi 700 điểm gốc, giải hết độc và lời nguyền'), eff: [{ k: 'heal', v: 700 }, { k: 'cleanse' }] }], ['z16', { name: (__E?'Full Throttle':'Phóng Nhanh'), cost: 2, text: (__E?'gains Flying this turn and +300 ATK this turn':'được Bay lượt này, +300 Công trong lượt'), eff: [{ k: 'giveFly' }, { k: 'buffTmp', v: 300 }] }], ['g16', { name: (__E?'Opening Day':'Khai Giảng'), cost: 2, text: (__E?'all your pupils go up 1 grade and get +200 ATK this turn':'mọi học trò của bạn lên 1 lớp, +200 Công trong lượt'), eff: [{ k: 'classAll', v: 1 }, { k: 'pupilTmp', v: 200 }] }]]) C[id].skill = k;
   function r6(id, name, icon, atk, prio, text, x) {
     const o = C[id]; if (!o) throw new Error((__E?'missing card ':'thiếu lá ') + id); if (icon) o.icon = icon; o.name = name; if (text == null) return;
     const n = { id, el: o.el, type: o.type, name, icon: o.icon }; if (o.rare) n.rare = true; if (atk != null) n.atk = atk; if (prio != null) n.prio = prio;
@@ -2319,13 +2451,16 @@ const Game = (function () {
   r6('b22', (__E?"Little Snowball":"Cục Bông"), null);
   r6('l26', (__E?"Glowing Jellyfish":"Sứa Phát Sáng"), null);
   // ----- hết đợt 6 -----
-  const ARCH_NAME = { kim: [(__E?'Tempering':'Tôi luyện'), (__E?'Thorns':'Gai'), (__E?'Piercing':'Xuyên phá')], moc: [(__E?'Swarm':'Bầy đàn'), (__E?'Binding':'Trói buộc'), (__E?'Rebirth':'Tái sinh')], thuy: [(__E?'Push Back':'Đẩy lui'), (__E?'Cycling':'Xoay vòng'), (__E?'Wear Down':'Bào mòn')], hoa: [(__E?'Sacrifice':'Hiến tế'), (__E?'Rage':'Cuồng nộ'), (__E?'Clear the Way':'Mở đường')], tho: [(__E?'Recoil':'Phản chấn'), (__E?'Build-up':'Bồi đắp'), (__E?'Stronghold':'Thành trì')], am: [(__E?'Graveyard':'Mộ bài'), (__E?'Curse':'Nguyền'), (__E?'Lifesteal':'Hút máu')], duong: [(__E?'Heal Strike':'Hồi kích'), (__E?'Protector':'Hộ vệ'), (__E?'Judgment':'Phán xét')], phong: [(__E?'Glide':'Lướt'), (__E?'Banish':'Xua đuổi'), (__E?'Raid':'Đột kích')], loi: [(__E?'Overcharge':'Dồn lực'), (__E?'Chain':'Dây chuyền'), (__E?'Paralysis':'Tê liệt')], bang: [(__E?'Hunter':'Săn mồi'), (__E?'Long Game':'Trường kỳ'), (__E?'Thorn Armor':'Giáp gai')], doc: [(__E?'Corrosion':'Ăn mòn'), (__E?'Burst':'Bộc phát'), (__E?'Contagion':'Lây lan')] , so: [(__E?'Full Hand':'Đầy tay'), (__E?'Odd and Even':'Chẵn lẻ'), (__E?'Balance':'Cân bằng')], dan: [(__E?'Catalyst':'Xúc tác'), (__E?'Reaction':'Phản ứng'), (__E?'Transmutation':'Biến hóa')] };
-  const ARCH_TEXT = { kim: [(__E?'Pile permanent ATK onto one monster, then crush.':'Dồn Công vĩnh viễn vào một quái rồi đè bẹp.'), (__E?'Thorn monsters: every battle costs the opponent LP.':'Quái có Gai: cứ giao tranh là đối thủ mất điểm gốc.'), (__E?'Pierce monsters: armor, walls and Guard cannot stop them.':'Quái Xuyên giáp: giáp, tường và thế Thủ đều không cản được.')], moc: [(__E?'Spawn Buds to fill the field; the whole swarm grows together.':'Sinh Chồi Non lấp đầy sân, cả bầy cùng mạnh lên.'), (__E?'Bind enemy monsters, heal, and wear them down.':'Trói quái đối thủ, hồi máu và bào mòn dần.'), (__E?'Dying monsters leave Buds behind and strengthen the whole team.':'Quái chết để lại Chồi Non và làm cả đội mạnh lên.')], thuy: [(__E?'Return enemy monsters to hand so they pay energy again.':'Đưa quái đối thủ về tay, làm họ tốn năng lượng ra lại.'), (__E?'Draw extra cards so every turn has good plays.':'Rút thêm bài để lượt nào cũng có đủ lá tốt.'), (__E?'Lower enemy ATK, then finish off the weakened ones.':'Hạ Công quái đối thủ rồi kết liễu những con đã yếu.')], hoa: [(__E?'Destroy your own monsters to blast the opponent.':'Hủy quái của mình để nổ vào đối thủ.'), (__E?'The lower your LP the stronger your monsters; gamble on a fast finish.':'Càng ít điểm gốc quái càng mạnh, đánh liều kết thúc sớm.'), (__E?'Push enemy monsters out of the lane, then hit LP directly.':'Đẩy quái đối thủ khỏi làn rồi đánh thẳng vào điểm gốc.')], tho: [(__E?'Guard, then bounce the damage back and punish attackers.':'Thủ rồi dội sát thương lại, phạt kẻ tấn công.'), (__E?'Monsters on Guard grow bigger the longer they stand.':'Quái đứng Thủ càng lâu càng to.'), (__E?'Shield the whole field, heal, and stand firm to the end.':'Che chắn cả sân, hồi máu và đứng vững tới cuối ván.')], am: [(__E?'The more monsters die, the stronger your later monsters and spells.':'Quái chết càng nhiều thì quái sau và phép càng mạnh.'), (__E?'Block healing, break spells, drain a little every turn.':'Khóa hồi máu, phá phép, rút máu đều mỗi lượt.'), (__E?'Drain the opponent\'s LP to yourself with every blow.':'Hút điểm gốc đối thủ về mình sau mỗi đòn.')], duong: [(__E?'Every heal is also a hit.':'Mỗi lần hồi máu là một lần gây sát thương.'), (__E?'Keep the whole team alive and power it up steadily.':'Giữ cả đội sống sót và cường hóa dần.'), (__E?'Punish big monsters and powered-up monsters.':'Trừng phạt quái to và quái được cường hóa.')], phong: [(__E?'Monsters return to hand after attacking; replay them to repeat effects.':'Quái đánh xong về tay, ra lại để lặp hiệu ứng.'), (__E?'Push the opponent\'s hand and monsters back into their deck.':'Đẩy bài trên tay và quái của đối thủ về chồng bài.'), (__E?'Shift lanes, push monsters, find an empty lane to hit directly.':'Dời làn, đẩy quái, tìm làn trống để đánh thẳng.')], loi: [(__E?'Leave energy unspent, then release it as damage.':'Để dư năng lượng rồi xả thành sát thương.'), (__E?'Destroying one monster spreads to the side lanes.':'Hủy một quái là lan sang các làn bên.'), (__E?'Paralyse enemy monsters, then pierce straight through.':'Làm tê liệt quái đối thủ rồi xuyên thẳng qua.')], bang: [(__E?'Freeze, then strike straight past the frozen monster.':'Đóng băng rồi đánh thẳng qua quái bị đóng băng.'), (__E?'Stall: the later the game, the stronger your monsters and spells.':'Câu giờ: càng về cuối ván quái và phép càng mạnh.'), (__E?'Thick armor with Thorns: attackers lose LP by hitting you.':'Giáp dày kèm Gai: đối thủ đánh vào là tự mất điểm gốc.')], doc: [(__E?'Wear down enemy ATK every turn.':'Bào Công quái đối thủ mỗi lượt.'), (__E?'Stack poison, then detonate it all at once.':'Tích độc rồi kích nổ một lần.'), (__E?'Summoning, killing or dying all spread more poison.':'Quái ra sân, hủy quái hay bị hủy đều rải thêm độc.')] , so: [(__E?'Keep as many cards in hand as you can: the more cards, the harder the hit.':'Giữ thật nhiều lá trên tay: lá càng nhiều, đòn càng nặng.'), (__E?'Grow on odd turns, deal damage on even turns: plan every turn ahead.':'Lượt lẻ lớn lên, lượt chẵn gây sát thương: tính trước từng lượt.'), (__E?'Pull the opponent\'s strong monsters down to your level, then strike.':'Kéo quái mạnh của đối thủ xuống bằng quái của mình rồi mới đánh.')], dan: [(__E?'Cast spells on Catalyst monsters to double them.':'Đặt phép lên quái Xúc tác để mạnh gấp đôi.'), (__E?'Line monsters up side by side so reactions deal direct damage.':'Xếp quái cạnh nhau để phản ứng gây sát thương thẳng.'), (__E?'Turn enemy monsters into lead and your own into gold.':'Biến quái địch thành chì, biến quái mình thành vàng.')] };
+  const ARCH_NAME = { yt: [(__E?'Care':'Chăm sóc'), (__E?'Check-up':'Khám trước'), (__E?'Rescue':'Cứu hộ')], tx: [(__E?'Trips':'Gom cuốc'), (__E?'Weaving':'Lạng lách'), (__E?'Long haul':'Đường dài')], gv: [(__E?'Going up':'Lên lớp'), (__E?'Whole class':'Cả lớp'), (__E?'Graduation':'Ra trường')], kim: [(__E?'Tempering':'Tôi luyện'), (__E?'Thorns':'Gai'), (__E?'Piercing':'Xuyên phá')], moc: [(__E?'Swarm':'Bầy đàn'), (__E?'Binding':'Trói buộc'), (__E?'Rebirth':'Tái sinh')], thuy: [(__E?'Push Back':'Đẩy lui'), (__E?'Cycling':'Xoay vòng'), (__E?'Wear Down':'Bào mòn')], hoa: [(__E?'Sacrifice':'Hiến tế'), (__E?'Rage':'Cuồng nộ'), (__E?'Clear the Way':'Mở đường')], tho: [(__E?'Recoil':'Phản chấn'), (__E?'Build-up':'Bồi đắp'), (__E?'Stronghold':'Thành trì')], am: [(__E?'Graveyard':'Mộ bài'), (__E?'Curse':'Nguyền'), (__E?'Lifesteal':'Hút máu')], duong: [(__E?'Heal Strike':'Hồi kích'), (__E?'Protector':'Hộ vệ'), (__E?'Judgment':'Phán xét')], phong: [(__E?'Glide':'Lướt'), (__E?'Banish':'Xua đuổi'), (__E?'Raid':'Đột kích')], loi: [(__E?'Overcharge':'Dồn lực'), (__E?'Chain':'Dây chuyền'), (__E?'Paralysis':'Tê liệt')], bang: [(__E?'Hunter':'Săn mồi'), (__E?'Long Game':'Trường kỳ'), (__E?'Thorn Armor':'Giáp gai')], doc: [(__E?'Corrosion':'Ăn mòn'), (__E?'Burst':'Bộc phát'), (__E?'Contagion':'Lây lan')] , so: [(__E?'Full Hand':'Đầy tay'), (__E?'Odd and Even':'Chẵn lẻ'), (__E?'Balance':'Cân bằng')], dan: [(__E?'Catalyst':'Xúc tác'), (__E?'Reaction':'Phản ứng'), (__E?'Transmutation':'Biến hóa')] };
+  const ARCH_TEXT = { yt: [(__E?"Heal a lot so Fit monsters grow, then Discharge late.":"Hồi thật nhiều cho quái Khỏe lớn dần, cuối ván Xuất Viện."), (__E?"Examine the opponent's hand so they play weakened cards or hold them.":"Khám lá trên tay đối thủ, ép họ ra lá yếu hoặc giữ lại."), (__E?"Bring destroyed monsters back and heal whenever you lose one.":"Cứu quái bị hủy quay lại, mỗi lần mất quái lại hồi.")], tx: [(__E?"Complete trips again and again for extra cards and energy.":"Gom đủ cuốc liên tục để dư bài, dư năng lượng."), (__E?"Change lanes to dodge big monsters and hit empty lanes.":"Đổi làn né quái to, đánh vào làn trống."), (__E?"Big vehicles hold the field and deal damage when they change lanes.":"Xe lớn giữ sân, đổi làn là gây sát thương.")], gv: [(__E?"Tutor one pupil so it goes up grades fast.":"Một học trò được kèm riêng, lên lớp thật nhanh."), (__E?"Many pupils side by side, the whole class grows together.":"Nhiều học trò đứng cạnh nhau, cả lớp cùng mạnh."), (__E?"Raise a pupil to grade 3, Graduate it, then call in a new one.":"Nuôi tới lớp 3 rồi Tốt Nghiệp, gọi học trò mới thay vào.")], kim: [(__E?'Pile permanent ATK onto one monster, then crush.':'Dồn Công vĩnh viễn vào một quái rồi đè bẹp.'), (__E?'Thorn monsters: every battle costs the opponent LP.':'Quái có Gai: cứ giao tranh là đối thủ mất điểm gốc.'), (__E?'Pierce monsters: armor, walls and Guard cannot stop them.':'Quái Xuyên giáp: giáp, tường và thế Thủ đều không cản được.')], moc: [(__E?'Spawn Buds to fill the field; the whole swarm grows together.':'Sinh Chồi Non lấp đầy sân, cả bầy cùng mạnh lên.'), (__E?'Bind enemy monsters, heal, and wear them down.':'Trói quái đối thủ, hồi máu và bào mòn dần.'), (__E?'Dying monsters leave Buds behind and strengthen the whole team.':'Quái chết để lại Chồi Non và làm cả đội mạnh lên.')], thuy: [(__E?'Return enemy monsters to hand so they pay energy again.':'Đưa quái đối thủ về tay, làm họ tốn năng lượng ra lại.'), (__E?'Draw extra cards so every turn has good plays.':'Rút thêm bài để lượt nào cũng có đủ lá tốt.'), (__E?'Lower enemy ATK, then finish off the weakened ones.':'Hạ Công quái đối thủ rồi kết liễu những con đã yếu.')], hoa: [(__E?'Destroy your own monsters to blast the opponent.':'Hủy quái của mình để nổ vào đối thủ.'), (__E?'The lower your LP the stronger your monsters; gamble on a fast finish.':'Càng ít điểm gốc quái càng mạnh, đánh liều kết thúc sớm.'), (__E?'Push enemy monsters out of the lane, then hit LP directly.':'Đẩy quái đối thủ khỏi làn rồi đánh thẳng vào điểm gốc.')], tho: [(__E?'Guard, then bounce the damage back and punish attackers.':'Thủ rồi dội sát thương lại, phạt kẻ tấn công.'), (__E?'Monsters on Guard grow bigger the longer they stand.':'Quái đứng Thủ càng lâu càng to.'), (__E?'Shield the whole field, heal, and stand firm to the end.':'Che chắn cả sân, hồi máu và đứng vững tới cuối ván.')], am: [(__E?'The more monsters die, the stronger your later monsters and spells.':'Quái chết càng nhiều thì quái sau và phép càng mạnh.'), (__E?'Block healing, break spells, drain a little every turn.':'Khóa hồi máu, phá phép, rút máu đều mỗi lượt.'), (__E?'Drain the opponent\'s LP to yourself with every blow.':'Hút điểm gốc đối thủ về mình sau mỗi đòn.')], duong: [(__E?'Every heal is also a hit.':'Mỗi lần hồi máu là một lần gây sát thương.'), (__E?'Keep the whole team alive and power it up steadily.':'Giữ cả đội sống sót và cường hóa dần.'), (__E?'Punish big monsters and powered-up monsters.':'Trừng phạt quái to và quái được cường hóa.')], phong: [(__E?'Monsters return to hand after attacking; replay them to repeat effects.':'Quái đánh xong về tay, ra lại để lặp hiệu ứng.'), (__E?'Push the opponent\'s hand and monsters back into their deck.':'Đẩy bài trên tay và quái của đối thủ về chồng bài.'), (__E?'Shift lanes, push monsters, find an empty lane to hit directly.':'Dời làn, đẩy quái, tìm làn trống để đánh thẳng.')], loi: [(__E?'Leave energy unspent, then release it as damage.':'Để dư năng lượng rồi xả thành sát thương.'), (__E?'Destroying one monster spreads to the side lanes.':'Hủy một quái là lan sang các làn bên.'), (__E?'Paralyse enemy monsters, then pierce straight through.':'Làm tê liệt quái đối thủ rồi xuyên thẳng qua.')], bang: [(__E?'Freeze, then strike straight past the frozen monster.':'Đóng băng rồi đánh thẳng qua quái bị đóng băng.'), (__E?'Stall: the later the game, the stronger your monsters and spells.':'Câu giờ: càng về cuối ván quái và phép càng mạnh.'), (__E?'Thick armor with Thorns: attackers lose LP by hitting you.':'Giáp dày kèm Gai: đối thủ đánh vào là tự mất điểm gốc.')], doc: [(__E?'Wear down enemy ATK every turn.':'Bào Công quái đối thủ mỗi lượt.'), (__E?'Stack poison, then detonate it all at once.':'Tích độc rồi kích nổ một lần.'), (__E?'Summoning, killing or dying all spread more poison.':'Quái ra sân, hủy quái hay bị hủy đều rải thêm độc.')] , so: [(__E?'Keep as many cards in hand as you can: the more cards, the harder the hit.':'Giữ thật nhiều lá trên tay: lá càng nhiều, đòn càng nặng.'), (__E?'Grow on odd turns, deal damage on even turns: plan every turn ahead.':'Lượt lẻ lớn lên, lượt chẵn gây sát thương: tính trước từng lượt.'), (__E?'Pull the opponent\'s strong monsters down to your level, then strike.':'Kéo quái mạnh của đối thủ xuống bằng quái của mình rồi mới đánh.')], dan: [(__E?'Cast spells on Catalyst monsters to double them.':'Đặt phép lên quái Xúc tác để mạnh gấp đôi.'), (__E?'Line monsters up side by side so reactions deal direct damage.':'Xếp quái cạnh nhau để phản ứng gây sát thương thẳng.'), (__E?'Turn enemy monsters into lead and your own into gold.':'Biến quái địch thành chì, biến quái mình thành vàng.')] };
   const ARCH = {};
   for (const e in BOSSES) { const f = BOSSES[e].replace('16', ''), q = n => f + n; const NEWN = []; for (let n = 18; n <= 59; n++) NEWN.push(n); MORE[e] = MORE[e].concat(NEWN.map(q).filter(id => C[id] && !C[id].rare)); RARES[e] = RARES[e].concat(NEWN.map(q).filter(id => C[id] && C[id].rare));
     ARCH[e] = [0, 1, 2].map(i => { const b = 18 + i * 4; return [BOSSES[e], q(b), q(b), q(b + 1), q(b + 1), q(b + 2), q(b + 2), q(b + 3), q(b + 3), q(2), q(2), q(4), q(5), q(6), q(7)]; }); }
+  ARCH.yt = [['y16','y1','y1','y3','y3','y2','y2','y4','y4','y19','y19','y6','y7','y7','y8'], ['y16','y18','y18','y2','y2','y20','y20','y3','y4','y5','y19','y14','y14','y7','y8'], ['y16','y1','y3','y3','y15','y15','y5','y9','y11','y19','y2','y10','y7','y21','y8']];
+  ARCH.tx = [['z16','z1','z1','z2','z2','z3','z3','z15','z15','z11','z4','z20','z7','z7','z8'], ['z16','z1','z12','z12','z3','z3','z9','z9','z10','z4','z4','z7','z7','z6','z8'], ['z16','z18','z2','z2','z5','z5','z4','z4','z19','z13','z13','z14','z6','z21','z8']];
+  ARCH.gv = [['g16','g1','g1','g2','g2','g5','g3','g3','g4','g9','g9','g6','g6','g7','g8'], ['g16','g1','g1','g2','g2','g18','g18','g9','g5','g19','g19','g3','g10','g7','g8'], ['g16','g1','g2','g2','g13','g13','g5','g5','g3','g3','g12','g14','g7','g8','g8']];
   const ALL = ELS.concat(NEW_ELS), PLAY = ALL.filter(e => e !== 'vo');
-  Object.assign(EL_NAME, { am: (__E?'Netherworld':'U Minh'), duong: (__E?'Golden Crow':'Kim Ô'), phong: (__E?'Great Roc':'Đại Bằng'), loi: (__E?'Thunder Ox':'Quỳ Ngưu'), bang: (__E?'White Wolf':'Bạch Lang'), doc: (__E?'Black Scorpion':'Hắc Hạt'), so: (__E?'Lo Shu':'Lạc Thư'), dan: (__E?'Elixir Forge':'Luyện Đan'), vo: (__E?'Chaos':'Hỗn Độn') });
+  Object.assign(EL_NAME, { am: (__E?'Netherworld':'U Minh'), duong: (__E?'Golden Crow':'Kim Ô'), phong: (__E?'Great Roc':'Đại Bằng'), loi: (__E?'Thunder Ox':'Quỳ Ngưu'), bang: (__E?'White Wolf':'Bạch Lang'), doc: (__E?'Black Scorpion':'Hắc Hạt'), so: (__E?'Lo Shu':'Lạc Thư'), dan: (__E?'Elixir Forge':'Luyện Đan'), yt: (__E?'Medics':'Y Tế'), tx: (__E?'Drivers':'Tài Xế'), gv: (__E?'Teachers':'Giáo Viên'), vo: (__E?'Chaos':'Hỗn Độn') });
 
   // ---------- Giá năng lượng: tính tự động theo Công và loại hiệu ứng ----------
   const STRONG = { destroyOppLE: 1, destroyOppGE: 1, destroyWeakest: 1, destroyOppLower: 1, destroyOppHurt: 1, toDeck: 1, freezeAll: 1, freezeFresh: 1, burnPoison: 1, purge: 1, revive: 1, debuffAll: 1, halve: 1, sacrifice: 1, fort: 1, ward: 1, mirror: 1, buffAllTmp: 1, curse: 1 };
@@ -2370,7 +2505,7 @@ const Game = (function () {
   const GATE = +((typeof process !== 'undefined' && process.env && process.env.GATE) || 1), XV = (typeof process !== 'undefined' && process.env && +process.env.XV) || 0;
   const DEF_BONUS = 100, CARRY = 1, FROZEN_HIT = 300, FINAL_TURN = 10, PURIFY = 300, PSN_MAX = +((typeof process !== 'undefined' && process.env && process.env.PSN) || 1000);
   function energy(S, p) { const P = S.players[p]; return Math.max(1, Math.min(S.turn + 1, MAX_EN) + (has(P, 'gem') ? 1 : 0) + (has(P, 'hourglass') && S.turn === 1 ? 2 : 0) + (P.en || 0)); }
-  function costAt(S, p, id, lane) { if (C[id].from && S.turn < (GATE > 1 ? GATE : C[id].from)) return 99; let k = C[id].cost; if (terrOn(S, lane) === 'market') k--; if (C[id].rare && has(S.players[p], 'seal')) k--; return Math.max(0, k); }
+  function costAt(S, p, id, lane) { if (C[id].from && S.turn < (GATE > 1 ? GATE : C[id].from)) return 99; let k = C[id].cost; if (C[id].type === 's' && S.players[p].seen && S.players[p].seen.indexOf(id) >= 0) k++; if (terrOn(S, lane) === 'market') k--; if (C[id].rare && has(S.players[p], 'seal')) k--; return Math.max(0, k); }
 
 
   function shuffle(a, rng) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -2378,7 +2513,7 @@ const Game = (function () {
   function eff(mm) { return Math.max(0, mm.atk + mm.tmp); }
   const STAR_ATK = 100, STAR_MAX = 2;
   function starOf(S, p, id) { const m = S.stars && S.stars[p]; return m ? Math.min(STAR_MAX, typeof m === 'number' ? m : (m[id] | 0)) : 0; }
-  function mkMon(S, p, id, fresh) { const st = C[id].token ? 0 : starOf(S, p, id), b = C[id].atk + STAR_ATK * st; const g = { c: id, atk: b, tmp: 0, fresh: fresh, uid: S.uid++ }; if (st) { g.st = st; g.b = b; } return g; }
+  function mkMon(S, p, id, fresh) { const st = C[id].token ? 0 : starOf(S, p, id), b = C[id].atk + STAR_ATK * st; const g = { c: id, atk: b, tmp: 0, fresh: fresh, uid: S.uid++ }; if (st) { g.st = st; g.b = b; } if (C[id].pupil) g.cls = C[id].cls || 1; return g; }
 
   function newGame(elA, elB, rng, names, opt) {
     rng = rng || Math.random;
@@ -2445,25 +2580,30 @@ const Game = (function () {
     const P = S.players[p], h = P.hand, used = {}, ok3 = a => Array.isArray(a) && a.length === 3; let spent = 0;
     if (!ok3(x.mon) || !ok3(x.spell)) return null;
     const out = { mon: [null, null, null], spell: [null, null, null], def: [null, null, null], move: null, skill: null, spent: 0 };
-    if (x.move != null) { const m = x.move; if (!Array.isArray(m) || ![0, 1, 2].includes(m[0]) || ![0, 1, 2].includes(m[1]) || Math.abs(m[0] - m[1]) !== 1 || !P.mon[m[0]] || P.mon[m[1]] || P.mon[m[0]].frz > 0) return null; out.move = [m[0], m[1]]; spent++; }
+    if (x.move != null) { const m = x.move; if (!Array.isArray(m) || ![0, 1, 2].includes(m[0]) || ![0, 1, 2].includes(m[1]) || Math.abs(m[0] - m[1]) !== 1 || !canMove(S, p, m[0], m[1]) || (P.mon[m[1]] && (x.mon[m[0]] != null || x.mon[m[1]] != null))) return null; out.move = [m[0], m[1]]; spent += moveCost(S, p, m[0]); }
     for (const t of ['mon', 'spell']) for (let l = 0; l < 3; l++) { const i = x[t][l]; if (i == null) continue;
       if (!Number.isInteger(i) || i < 0 || i >= h.length || used[i] || (C[h[i]].type === 'm') !== (t === 'mon')) return null;
       used[i] = 1; out[t][l] = i; spent += costAt(S, p, h[i], l); }
-    if (x.skill != null) { const s = x.skill; if (![0, 1, 2].includes(s)) return null; const g = out.move && out.move[1] === s ? P.mon[out.move[0]] : P.mon[s]; if (!g || !C[g.c].skill || g.used || g.fresh) return null; out.skill = s; spent += C[g.c].skill.cost; }
+    if (x.skill != null) { const s = x.skill; if (![0, 1, 2].includes(s)) return null; const g = out.move && out.move[1] === s ? P.mon[out.move[0]] : out.move && out.move[0] === s ? P.mon[out.move[1]] : P.mon[s]; if (!g || !C[g.c].skill || g.used || g.fresh) return null; out.skill = s; spent += C[g.c].skill.cost; }
     if (ok3(x.def)) out.def = x.def.map(v => v == null ? null : !!v);
     if (spent > energy(S, p)) return null;
     out.spent = spent; return out;
   }
+  function moveCost(S, p, l) { const g = S.players[p].mon[l]; return g && C[g.c].el === 'tx' ? 0 : 1; } // xe dời làn miễn phí
+  const isCar = g => !!g && C[g.c].el === 'tx';
+  // Quái ở làn a dời sang làn b được không: làn b trống, hoặc là xe thì đổi chỗ với quái đang đứng đó
+  function canMove(S, p, a, b) { const M = S.players[p].mon, g = M[a], k = S.players[p].stk || []; if (!g || !(b >= 0 && b < 3) || Math.abs(a - b) !== 1 || g.frz > 0 || k[a]) return false; return !M[b] || (isCar(g) && !(M[b].frz > 0) && !k[b]); }
+  function stuck(S, p, l) { const o = S.players[1 - p].mon[l]; return !!(o && C[o.c].blockMove); }
   function applyPlan(S, p, plan) {
     const P = S.players[p], used = {}, note = [];
     P.spent = plan.spent || 0;
-    if (plan.move) { const a = plan.move[0], b = plan.move[1], g = P.mon[a]; if (g && !P.mon[b] && Math.abs(a - b) === 1 && !(g.frz > 0)) { P.mon[b] = g; P.mon[a] = null; note.push(C[g.c].name + (__E?' moves to lane ':' dời sang làn ') + (b + 1)); } }
+    if (plan.move) { const a = plan.move[0], b = plan.move[1], g = P.mon[a]; if (canMove(S, p, a, b)) { P.mon[a] = P.mon[b]; P.mon[b] = g; if (P.mon[a]) P.mon[a].mv = 1; g.mv = 1; note.push(C[g.c].name + (__E?' moves to lane ':' dời sang làn ') + (b + 1)); } }
     if (plan.skill != null) { const g = P.mon[plan.skill]; if (g && C[g.c].skill && !g.used && !g.fresh && plan.mon[plan.skill] == null) { g.used = true; g.cast = true; } }
     for (let l = 0; l < 3; l++) {
       if (plan.mon[l] != null) {
         const id = P.hand[plan.mon[l]]; used[plan.mon[l]] = 1;
         if (P.mon[l]) P.grave.push(P.mon[l].c);
-        P.mon[l] = mkMon(S, p, id, true);
+        P.mon[l] = mkMon(S, p, id, true); if (P.seen && P.seen.indexOf(id) >= 0) P.mon[l].sick = 1;
       }
       if (plan.spell[l] != null) { if (P.spell[l]) P.grave.push(P.spell[l]); P.spell[l] = P.hand[plan.spell[l]]; P.sleft[l] = C[P.spell[l]].dur || 0; used[plan.spell[l]] = 1; }
     }
@@ -2505,16 +2645,45 @@ const Game = (function () {
       say && say((__E?`${nm(p)}: −${a} LP.`:`${nm(p)} mất ${a} điểm gốc.`), { p, lane: o.lane, hit: a });
       check();
     }
+    // Tài Xế: quái Tài Xế đổi làn là một cuốc, đủ 3 cuốc thì được thưởng
+    function addTrip(p, n) {
+      const P = S.players[p]; P.trip = (P.trip || 0) + n; say && say((__E?`${nm(p)}: +${n} trip (${Math.min(P.trip, TRIPS)}/${TRIPS}).`:`${nm(p)} chạy thêm ${n} cuốc (${Math.min(P.trip, TRIPS)}/${TRIPS}).`), { p });
+      while (P.trip >= TRIPS && S.winner == null) {
+        P.trip -= TRIPS; say && say((__E?`${nm(p)} completes the trips: draws 1 card, 1 more energy next turn.`:`${nm(p)} đủ cuốc: rút 1 lá, lượt sau có thêm 1 năng lượng.`), { p }); draw(S, p, opt.rng, 1); P.enNext = (P.enNext || 0) + 1;
+        for (let l = 0; l < 3 && S.winner == null; l++) { const g = P.mon[l]; if (g && C[g.c].onTrips) doEff(p, l, C[g.c].onTrips, cn(g)); }
+      }
+    }
+    function moved(p, l) {
+      const P = S.players[p], g = P.mon[l]; if (!g || S.winner != null) return;
+      let b = 0; for (const o of P.mon) if (o && o !== g && C[o.c].moveBuff) b += C[o.c].moveBuff;
+      if (b) { g.tmp += b; say && say((__E?`Helmet: ${cn(g)} +${b} ATK this turn.`:`Mũ Bảo Hiểm: ${cn(g)} +${b} Công trong lượt.`), { p, lane: l, stat: b }); }
+      if (C[g.c].onMove) doEff(p, l, C[g.c].onMove, cn(g));
+      if (C[g.c].el === 'tx') addTrip(p, 1 + P.mon.reduce((n, o) => n + (o && C[o.c].tripPlus || 0), 0));
+    }
+    function hop(p, lane, swap) { // dời quái của p ở làn lane sang làn trống bên cạnh tốt nhất
+      const P = S.players[p], Q = S.players[1 - p], g = P.mon[lane]; if (!g || g.frz > 0 || stuck(S, p, lane)) return lane;
+      const val = l => Q.mon[l] ? (eff(Q.mon[l]) < eff(g) ? 1 : -1) : 2; let to = -1, best = -9;
+      for (const l of [lane - 1, lane + 1]) if (l >= 0 && l < 3 && (!P.mon[l] || (swap && isCar(g) && !(P.mon[l].frz > 0) && !stuck(S, p, l))) && val(l) > best) { best = val(l); to = l; }
+      if (to < 0) return lane;
+      P.mon[lane] = P.mon[to]; P.mon[to] = g; say && say((__E?`${cn(g)} moves to lane ${to + 1}.`:`${cn(g)} chuyển sang làn ${to + 1}.`), { p, lane: to, spawn: 1 }); return to;
+    }
+    // Giáo Viên: học trò lên lớp, mỗi lớp +200 Công, cao nhất lớp 5
+    function classUp(p, l, n, src) {
+      const P = S.players[p], g = P.mon[l]; if (!g || !C[g.c].pupil) return; const k = Math.min(n, CLS_MAX - (g.cls || 1)); if (k <= 0) return;
+      let up = 0; for (let i = 0; i < k; i++) { g.cls = (g.cls || 1) + 1; up += g.cls > 3 ? CLS_TOP : CLS_ATK; } g.atk += up; say && say((__E?`${src}: ${cn(g)} goes up to grade ${g.cls}, +${up} ATK.`:`${src}: ${cn(g)} lên lớp ${g.cls}, +${up} Công.`), { p, lane: l, stat: up });
+      if (C[g.c].onClass) for (let i = 0; i < 3; i++) { const o = P.mon[i]; if (o && i !== l && C[o.c].pupil) { o.atk += C[g.c].onClass; say && say((__E?`${cn(g)}: ${cn(o)} +${C[g.c].onClass} ATK.`:`${cn(g)}: ${cn(o)} +${C[g.c].onClass} Công.`), { p, lane: i, stat: C[g.c].onClass }); } }
+    }
+    function guarded(p, l) { const M = S.players[p].mon; return !!(M[l] && C[M[l].c].pupil && [l - 1, l + 1].some(k => k >= 0 && k < 3 && M[k] && C[M[k].c].guard)); }
     function destroy(p, lane, why, quiet) {
       const P = S.players[p], g = P.mon[lane];
       if (!g) return false;
       if (P.fort[lane]) { say && say((__E?`${cn(g)} is covered by Rampart and is not destroyed.`:`${cn(g)} được Đắp Lũy che, không bị hủy.`), { p, lane }); return false; }
-      P.mon[lane] = null; P.grave.push(g.c);
+      P.mon[lane] = null; P.grave.push(g.c); if (!C[g.c].token) (P.lost = P.lost || []).push(g.c);
       say && say((__E?`${nm(p)}: ${cn(g)} is destroyed${why ? ' ' + why : ''}.`:`${cn(g)} của ${nm(p)} bị hủy${why ? ' ' + why : ''}.`), { p, lane, dead: 1, c: g.c });
       if (!quiet && has(P, 'thorns')) { say && say((__E?`${nm(p)}: Thorn Armor strikes back.`:`Giáp Gai của ${nm(p)} phản đòn.`), { p }); hurt(1 - p, 100, { src: 'effect' }); }
       const od = C[g.c].onDestroy;
       if (od && !quiet) doEff(p, lane, od, cn(g));
-      for (let l = 0; l < 3 && S.winner == null; l++) { const f = P.mon[l]; if (f && l !== lane && C[f.c].onAlly) doEff(p, l, C[f.c].onAlly, cn(f)); }
+      for (let l = 0; l < 3 && S.winner == null; l++) { const f = P.mon[l]; if (f && l !== lane && C[f.c].onAlly) doEff(p, l, C[f.c].onAlly, cn(f)); if (f && l !== lane && C[f.c].onPupil && C[g.c].pupil) doEff(p, l, C[f.c].onPupil, cn(f)); }
       return true;
     }
     function lower(p, lane, v, perm, src) { // hạ Công quái của p ở làn lane
@@ -2556,9 +2725,23 @@ const Game = (function () {
       if (Array.isArray(e)) { for (const x of e) doEff(p, lane, x, src); return; }
       const P = S.players[p], q = 1 - p, Q = S.players[q];
       const mine = P.mon[lane]; let opp = Q.mon[lane];
-      if (opp && C[opp.c].elusive && TARGETED[e.k]) { say && say((__E?`${cn(opp)} slips away, ${src} misses.`:`${cn(opp)} lẩn mất, ${src} không trúng.`), { p: q, lane }); opp = null; }
+      if (opp && (C[opp.c].elusive || guarded(q, lane)) && TARGETED[e.k]) { say && say((__E?`${cn(opp)} slips away, ${src} misses.`:`${cn(opp)} lẩn mất, ${src} không trúng.`), { p: q, lane }); opp = null; }
       switch (e.k) {
         case 'if': if (cond(p, lane, e, mine, opp)) { for (const x of e.then) doEff(p, lane, x, src); } break;
+        case 'exam': { const pool = Q.hand.filter(id => (Q.seenNext || []).indexOf(id) < 0); for (let i = 0; i < e.v && pool.length; i++) { const id = pool.splice(Math.floor((opt.rng || Math.random)() * pool.length), 1)[0]; (Q.seenNext = Q.seenNext || []).push(id); for (let j = pool.length - 1; j >= 0; j--) if (pool[j] === id) pool.splice(j, 1); say && say((__E?`${src}: examines ${C[id].name} in ${nm(q)}'s hand.`:`${src}: khám ra ${C[id].name} trên tay ${nm(q)}.`), { p: q, exam: 1 }); } } break;
+        case 'healStrike': { const v = Math.min(e.max, Math.floor((P.healed || 0) / 200) * 100); if (v > 0) doEff(p, lane, { k: 'burn', v }, src); } break;
+        case 'rescue': if (!mine) { const ms = (P.lost || []).filter(id => P.grave.indexOf(id) >= 0).sort((a, b) => C[b].atk - C[a].atk); if (ms.length) { const id = ms[0]; P.lost.splice(P.lost.indexOf(id), 1); P.grave.splice(P.grave.indexOf(id), 1); const g = mkMon(S, p, id, false); g.atk = Math.floor(g.atk / 200) * 100; P.mon[lane] = g; say && say((__E?`${src}: rescues ${cn(g)} to lane ${lane + 1}.`:`${src}: cứu ${cn(g)} trở lại làn ${lane + 1}.`), { p, lane, spawn: 1 }); } } break;
+        case 'trip': addTrip(p, e.v); break;
+        case 'drift': { const to = hop(p, lane, false); if (to !== lane) moved(p, to); } break;
+        case 'drive': if (mine) { const to = hop(p, lane, true); mine.tmp += e.v; say && say((__E?`${src}: ${cn(mine)} +${e.v} ATK this turn.`:`${src}: ${cn(mine)} +${e.v} Công trong lượt.`), { p, lane: to, stat: e.v }); if (to !== lane) { moved(p, to); if (P.mon[lane] && P.mon[lane] !== mine) moved(p, lane); } } break;
+        case 'classUp': classUp(p, lane, e.v, src); break;
+        case 'classNb': for (const l of [lane - 1, lane + 1]) if (l >= 0 && l < 3) classUp(p, l, e.v, src); break;
+        case 'classAll': for (let l = 0; l < 3; l++) classUp(p, l, e.v, src); break;
+        case 'classOne': { let b = -1; for (let l = 0; l < 3; l++) { const g = P.mon[l]; if (g && C[g.c].pupil && g.cls < CLS_MAX && (b < 0 || g.atk > P.mon[b].atk)) b = l; } if (b >= 0) classUp(p, b, e.v, src); } break;
+        case 'pupilGrow': case 'pupilTmp': for (let l = 0; l < 3; l++) { const g = P.mon[l]; if (g && C[g.c].pupil) { if (e.k === 'pupilTmp') g.tmp += e.v; else g.atk += e.v; say && say((__E?`${src}: ${cn(g)} +${e.v} ATK${e.k === 'pupilTmp' ? ' this turn' : ''}.`:`${src}: ${cn(g)} +${e.v} Công${e.k === 'pupilTmp' ? ' trong lượt' : ''}.`), { p, lane: l, stat: e.v }); } } break;
+        case 'pupilPer': if (mine) { const n = P.mon.filter(g => g && g !== mine && C[g.c].pupil).length; if (n) { mine.atk += e.v * n; say && say((__E?`${src}: ${cn(mine)} +${e.v * n} ATK.`:`${src}: ${cn(mine)} +${e.v * n} Công.`), { p, lane, stat: e.v * n }); } } break;
+        case 'tutor': { let i = -1; for (let j = P.deck.length - 1; j >= 0; j--) if (C[P.deck[j]].pupil) { i = j; break; } if (i >= 0 && P.hand.length < HAND) { const id = P.deck.splice(i, 1)[0]; P.hand.push(id); say && say((__E?`${src}: ${nm(p)} calls a pupil to hand.`:`${src}: ${nm(p)} gọi một học trò lên tay.`), { p }); } } break;
+        case 'graduate': if (mine && C[mine.c].pupil && mine.cls >= e.n) { const v = Math.min(e.max || 9999, eff(mine)); P.mon[lane] = null; P.deck.unshift(mine.c); say && say((__E?`${src}: ${cn(mine)} graduates.`:`${src}: ${cn(mine)} ra trường.`), { p, lane, dead: 1, c: mine.c }); doEff(p, lane, { k: 'burn', v }, src); } break;
         case 'steal': if (mine && opp) { const b0 = opp.atk, u = opp.uid; lower(q, lane, e.v, true, src); const now = Q.mon[lane], got = now && now.uid === u ? b0 - now.atk : b0; if (got > 0) { mine.atk += got; say && say((__E?`${src}: ${cn(mine)} +${got} ATK.`:`${src}: ${cn(mine)} +${got} Công.`), { p, lane, stat: got }); } } break;
         case 'healPer': { const n = P.mon.filter(Boolean).length; if (n) doEff(p, lane, { k: 'heal', v: e.v * n }, src); } break;
         case 'burnPer': { const n = P.mon.filter(Boolean).length; if (n) doEff(p, lane, { k: 'burn', v: e.v * n }, src); } break;
@@ -2650,7 +2833,7 @@ const Game = (function () {
         case 'buffPerm': if (mine) { mine.atk += e.v; say && say((__E?`${src}: ${cn(mine)} +${e.v} ATK.`:`${src}: ${cn(mine)} +${e.v} Công.`), { p, lane, stat: e.v }); } break;
         case 'grow': if (mine) { mine.atk += e.v; say && say((__E?`${cn(mine)} +${e.v} ATK.`:`${cn(mine)} +${e.v} Công.`), { p, lane, stat: e.v }); } break;
         case 'decay': if (mine) { mine.atk -= e.v; say && say((__E?`${cn(mine)} −${e.v} ATK.`:`${cn(mine)} −${e.v} Công.`), { p, lane, stat: -e.v }); if (mine.atk <= 0) destroy(p, lane, (__E?'(burned out)':'vì cháy hết'), true); } break;
-        case 'heal': if (P.noheal > 0) { say && say((__E?`${nm(p)}: cursed, cannot heal LP.`:`${nm(p)} đang bị nguyền, không hồi được điểm gốc.`), { p }); break; } P.lp += e.v; say && say((__E?`${src}: ${nm(p)} +${e.v} LP.`:`${src}: ${nm(p)} hồi ${e.v} điểm gốc.`), { p, heal: e.v }); { let hb = 0; for (const g of P.mon) if (g && C[g.c].healBurn) hb += C[g.c].healBurn; if (hb && S.winner == null) { say && say((__E?`Radiance: the light burns ${nm(q)}.`:`Thánh quang: ánh sáng thiêu ${nm(q)}.`), { p: q }); hurt(q, hb, { src: 'effect' }); } } break;
+        case 'heal': if (P.noheal > 0) { say && say((__E?`${nm(p)}: cursed, cannot heal LP.`:`${nm(p)} đang bị nguyền, không hồi được điểm gốc.`), { p }); break; } P.lp += e.v; P.healed = (P.healed || 0) + e.v; say && say((__E?`${src}: ${nm(p)} +${e.v} LP.`:`${src}: ${nm(p)} hồi ${e.v} điểm gốc.`), { p, heal: e.v }); for (let l = 0; l < 3; l++) { const g = P.mon[l]; if (g && C[g.c].fit) { g.atk += C[g.c].fit; say && say((__E?`Fit: ${cn(g)} +${C[g.c].fit} ATK.`:`Khỏe: ${cn(g)} +${C[g.c].fit} Công.`), { p, lane: l, stat: C[g.c].fit }); } } { let hb = 0; for (const g of P.mon) if (g && C[g.c].healBurn) hb += C[g.c].healBurn; if (hb && S.winner == null) { say && say((__E?`Radiance: the light burns ${nm(q)}.`:`Thánh quang: ánh sáng thiêu ${nm(q)}.`), { p: q }); hurt(q, hb, { src: 'effect' }); } } break;
         case 'ward': P.ward = true; if (e.v && !(P.noheal > 0)) P.lp += e.v; say && say((__E?`${src}: effect damage to ${nm(p)} will bounce back this turn.`:`${src}: sát thương hiệu ứng vào ${nm(p)} sẽ dội ngược lượt này.`), { p }); break;
         case 'fort': P.fort[lane] = true; say && say((__E?`${src}: lane ${lane + 1} of ${nm(p)} is shielded.`:`${src}: làn ${lane + 1} của ${nm(p)} được che chắn.`), { p, lane }); break;
         case 'burn': say && say((__E?`${src} deals ${e.v} damage.`:`${src} gây ${e.v} sát thương.`), { p, lane }); hurt(q, e.v, { src: 'effect' }); break;
@@ -2713,6 +2896,10 @@ const Game = (function () {
     for (const p of order) { const M = S.players[p].mon; let any = false;
       for (let l = 0; l < 3; l++) { const g = M[l]; if (!g) continue; let n = 0; for (const k of [l - 1, l + 1]) if (k >= 0 && k < 3 && M[k] && C[M[k].c].el === C[g.c].el) n++; if (n) { g.tmp += SYN * n; any = true; } }
       if (any) say && say((__E?`Synergy: same-clan monsters of ${nm(p)} stand side by side, +${SYN} ATK per neighbour.`:`Hợp lực: quái cùng tộc của ${nm(p)} đứng cạnh nhau, mỗi quái bên cạnh cho +${SYN} Công.`), { p, syn: 1 }); }
+    for (const p of order) for (let l = 0; l < 3; l++) { const M = S.players[p].mon, g = M[l]; if (!g) continue;
+      if (g.sick) { delete g.sick; g.atk = Math.max(100, g.atk - EXAM_ATK); say && say((__E?`${cn(g)} was examined: −${EXAM_ATK} ATK.`:`${cn(g)} đã bị khám: −${EXAM_ATK} Công.`), { p, lane: l, stat: -EXAM_ATK }); }
+      if (C[g.c].mate && [l - 1, l + 1].some(k => k >= 0 && k < 3 && M[k] && C[M[k].c].pupil)) { g.tmp += C[g.c].mate; say && say((__E?`${cn(g)} sits next to a classmate: +${C[g.c].mate} ATK this turn.`:`${cn(g)} có bạn học bên cạnh: +${C[g.c].mate} Công trong lượt.`), { p, lane: l, stat: C[g.c].mate }); } }
+    for (const p of order) for (let l = 0; l < 3; l++) { const g = S.players[p].mon[l]; if (g && g.mv) { delete g.mv; moved(p, l); } }
     for (let l = 0; l < 3; l++) {
       const t = terrOn(S, l);
       for (const p of order) {
@@ -2830,7 +3017,7 @@ const Game = (function () {
       }
       if (P.noheal > 0) P.noheal--;
       { const left = energy(S, S.players.indexOf(P)) - (P.spent || 0); P.en = (P.enNext || 0) + (left > 0 ? CARRY : 0); P.enNext = 0; P.spent = 0; }
-      P.wall = [0, 0, 0];
+      P.wall = [0, 0, 0]; P.lost = []; P.seen = P.seenNext || []; P.seenNext = []; P.stk = [0, 1, 2].map(l => stuck(S, S.players.indexOf(P), l) ? 1 : 0);
       P.ward = false; P.fort = [false, false, false]; P.mirror = [false, false, false];
     }
     if (S.winner == null && S.turn >= MAX_TURN) {
@@ -2854,6 +3041,8 @@ const Game = (function () {
     for (const e of c.endTurn || []) { if (e.k === 'drain') v += e.v * 2; else if (e.k === 'poison') v += e.v * 4; else if (e.k === 'freeze') v += 200; }
     if (c.steadfast) v += 40; if (c.hold) v += 120; if (c.laneArmor) v += 120; if (c.chipWard) v += 150;
     if (c.boss) v += 250;
+    if (c.fit) v += c.fit * 2; if (c.pupil) v += (CLS_MAX - (g.cls || 1)) * 110; if (c.guard) v += 60; if (c.tripPlus) v += 120; if (c.onMove) v += 90; if (c.moveBuff || c.onTrips || c.onPupil || c.blockMove) v += 70;
+    for (const e of c.endTurn || []) { if (e.k === 'classNb') v += 260; else if (e.k === 'pupilGrow') v += e.v * 1.5; else if (e.k === 'drift') v += 130; }
     if (c.skill && !g.used) v += 120;
     if (c.spike) v += c.spike * 0.8; if (c.healBurn) v += c.healBurn * 1.5; if (c.shatter) v += 60; if (c.rage) v += 80; if (c.graveAtk) v += 150; if (c.turnAtk) v += 200; if (c.returns) v -= g.atk * 0.45;
     for (const e of c.endTurn || []) { if (e.k === 'growDef' || e.k === 'growDefAll' || e.k === 'growTeam') v += e.v * 1.2; else if (e.k === 'spawnSide') v += 200; else if (e.k === 'bounce') v += 150; else if (e.k === 'debuffAll') v += e.v * 2; else if (e.k === 'blowUp') v -= 150; else if (e.k === 'surge' || e.k === 'growSurge') v += 120; }
@@ -2872,6 +3061,8 @@ const Game = (function () {
     for (const g of Q.mon) if (g) v -= monVal(g);
     v += P.hand.length * 25; v += (Q.poison - P.poison) * 3 + (Q.noheal - P.noheal) * 60;
     for (let l = 0; l < 3; l++) { if (P.spell[l]) v += 70 * P.sleft[l]; if (Q.spell[l]) v -= 70 * Q.sleft[l]; }
+    v += ((P.trip || 0) - (Q.trip || 0)) * 70 + ((Q.seen || []).length - (P.seen || []).length) * 90;
+    for (const [X, k] of [[P, 1], [Q, -1]]) if (X.el === 'yt' && X.healed) v += k * Math.min(600, X.healed * 0.12);
     if (P.lp < 800) v -= (800 - P.lp) * 0.8;
     return v;
   }
@@ -2901,18 +3092,18 @@ const Game = (function () {
     if (!best) return best;
     // Vòng 2: với cách đặt bài tốt nhất, thử dời một quái và chọn thế Công/Thủ cho từng quái
     const P = S.players[p], E = energy(S, p), moves = [null];
-    if (best.spent + 1 <= E) for (let a = 0; a < 3; a++) { const g = P.mon[a]; if (!g || g.frz > 0 || best.mon[a] != null) continue; for (const b of [a - 1, a + 1]) if (b >= 0 && b < 3 && !P.mon[b] && best.mon[b] == null) moves.push([a, b]); }
+    if (best.spent <= E) for (let a = 0; a < 3; a++) { const g = P.mon[a]; if (!g || g.frz > 0 || best.mon[a] != null || best.spent + moveCost(S, p, a) > E) continue; for (const b of [a - 1, a + 1]) if (best.mon[b] == null && canMove(S, p, a, b)) moves.push([a, b]); }
     let fin = best, finV = bestV;
     const skills = [null]; for (let l = 0; l < 3; l++) { const g = P.mon[l]; if (g && C[g.c].skill && !g.used && !g.fresh && best.mon[l] == null) skills.push(l); }
     for (const sk0 of skills) for (const mv of moves) {
-      const skCost = sk0 == null ? 0 : C[P.mon[sk0].c].skill.cost, sk = sk0 == null ? null : (mv && mv[0] === sk0 ? mv[1] : sk0);
-      if (best.spent + (mv ? 1 : 0) + skCost > E) continue;
-      const lanes = []; for (let l = 0; l < 3; l++) if (best.mon[l] != null || (mv && mv[1] === l) || (P.mon[l] && !(mv && mv[0] === l))) lanes.push(l);
+      const skCost = sk0 == null ? 0 : C[P.mon[sk0].c].skill.cost, sk = sk0 == null ? null : (mv && mv[0] === sk0 ? mv[1] : mv && mv[1] === sk0 ? mv[0] : sk0);
+      if (best.spent + (mv ? moveCost(S, p, mv[0]) : 0) + skCost > E) continue;
+      const lanes = []; for (let l = 0; l < 3; l++) if (best.mon[l] != null || (mv && mv[1] === l) || (P.mon[l] && !(mv && mv[0] === l && !P.mon[mv[1]]))) lanes.push(l);
       for (let mask = 0; mask < (1 << lanes.length); mask++) {
         const def = [null, null, null]; lanes.forEach((l, i) => { def[l] = !!(mask >> i & 1); });
-        const pl = { mon: best.mon, spell: best.spell, spent: best.spent + (mv ? 1 : 0) + skCost, move: mv, def, skill: sk };
+        const pl = { mon: best.mon, spell: best.spell, spent: best.spent + (mv ? moveCost(S, p, mv[0]) : 0) + skCost, move: mv, def, skill: sk };
         let v = 0; for (const W0 of worlds) { const W = clone(W0); applyPlan(W, p, pl); resolve(W, null, { noDraw: true }); v += score(W, p); }
-        v = v / worlds.length - (mv ? 15 : 0) + rng() * 2;
+        v = v / worlds.length - (mv ? 15 * moveCost(S, p, mv[0]) : 0) + rng() * 2;
         if (v > finV + 20) { finV = v; fin = pl; }
       }
     }
@@ -2920,7 +3111,7 @@ const Game = (function () {
     return fin;
   }
 
-  return { ARCH, ARCH_NAME, ARCH_TEXT, STAR_ATK, STAR_MAX, SKILL, SYN, BOSSES, SUPPORT, STYLE, PLAN, C, DECKS, RARES, MORE, ELS, ALL, PLAY, EL_NAME, START_LP, HAND, HAND_START, DRAW, MAX_TURN, MAX_EN, TERR, TERR_IDS, RELICS, terrOn, energy, costAt, DEF_BONUS, FINAL_TURN, PSN_MAX, CARRY, mulligan, autoMull, score, newGame, plans, applyPlan, checkPlan, resolve, choose, clone, eff, draw };
+  return { moveCost, canMove, TRIPS, CLS_MAX, EXAM_ATK, ARCH, ARCH_NAME, ARCH_TEXT, STAR_ATK, STAR_MAX, SKILL, SYN, BOSSES, SUPPORT, STYLE, PLAN, C, DECKS, RARES, MORE, ELS, ALL, PLAY, EL_NAME, START_LP, HAND, HAND_START, DRAW, MAX_TURN, MAX_EN, TERR, TERR_IDS, RELICS, terrOn, energy, costAt, DEF_BONUS, FINAL_TURN, PSN_MAX, CARRY, mulligan, autoMull, score, newGame, plans, applyPlan, checkPlan, resolve, choose, clone, eff, draw };
 })();
 if (typeof module !== 'undefined') module.exports = Game;
 
@@ -2943,11 +3134,14 @@ const TAG={
   doc:(__E?'Slow burn. Poison stacks; the longer the game, the more it hurts.':'Âm ỉ. Độc cộng dồn, càng lâu càng đau.'),
   so:(__E?'Calculating. Multiply, divide and swap ATK; a fuller hand hits harder.':'Tính toán. Nhân, chia, hoán đổi Công; tay càng đầy càng mạnh.'),
   dan:(__E?'Reactive. Line monsters up side by side, cast spells on Catalyst monsters.':'Phản ứng. Xếp quái cạnh nhau, đặt phép lên quái Xúc tác.'),
+  yt:(__E?'Tough. Examine cards in hand, heal so monsters grow.':'Lì đòn. Khám bài trên tay địch, hồi máu cho quái lớn dần.'),
+  tx:(__E?'Weaving. Vehicles move for free, every 3 trips pays off.':'Lạng lách. Xe dời làn miễn phí, đủ 3 cuốc là có thưởng.'),
+  gv:(__E?'Growing. Pupils go up a grade each turn, then Graduate.':'Nuôi lớn. Học trò lên lớp mỗi lượt, rồi Tốt Nghiệp.'),
   vo:(__E?'Neutral. Fits into any deck.':'Trung lập. Bỏ vào bộ bài nào cũng được.')
 };
 const KEY='nhdb-save-v1';
 const LANG_EN=(typeof __E!=='undefined')&&__E, LANGBTN=LANG_EN?'🌐 Tiếng Việt':'🌐 English';
-const RANKS=[{n:(__E?'Bronze':'Đồng'),p:0},{n:(__E?'Silver':'Bạc'),p:100},{n:(__E?'Gold':'Vàng'),p:250},{n:(__E?'Platinum':'Bạch Kim'),p:450},{n:(__E?'Diamond':'Kim Cương'),p:700},{n:(__E?'Master':'Cao Thủ'),p:1000}], RANK_WIN=25, RANK_LOSE=15, TURN_SEC=45;
+const RANKS=[{n:(__E?'Bronze':'Đồng'),p:0},{n:(__E?'Silver':'Bạc'),p:100},{n:(__E?'Gold':'Vàng'),p:250},{n:(__E?'Platinum':'Bạch Kim'),p:450},{n:(__E?'Diamond':'Kim Cương'),p:700},{n:(__E?'Master':'Cao Thủ'),p:1000}], RANK_WIN=25, RANK_LOSE=15, TURN_SEC=30;
 const BOTS=['Tiểu Long','MèoMunĐiĐêm','Sư Phụ Bảy','bé_na_2k','Lão Hạc','KiếmKhách97','Trà Đá Vỉa Hè','Cô Ba Sài Gòn','thanh_niên_nghiêm_túc','Bố Của Bin','Hổ Giấy','Mưa Tháng Sáu','ĐạiCaXómChợ','Út Mén','Ngọc Trinh Thám','Vô Danh Khách','CáKhôTộ','Thầy Giáo Ba','nhoc_con_xom_nui','Dì Tư Bán Chè'];
 const EMO={start:[(__E?'Hello there':'Chào bạn nhé'),(__E?'Good luck':'Chúc may mắn'),'👋'],hurt:[(__E?'Ouch!':'Ui da'),(__E?'Ouch':'Đau đấy'),'😅',(__E?'Nice one':'Hay lắm')],hit:['Hehe',(__E?'Take this':'Đỡ này'),'😎'],win:['GG',(__E?'Good game':'Trận hay đấy'),(__E?'See you next time':'Lần sau gặp lại')],lose:[(__E?'GG, you are really good':'GG, bạn giỏi thật'),(__E?'Well played, I concede':'Thua tâm phục'),'😭']};
 /* Tháp: cấu hình từng tầng. Máy khó dần bằng lá hiếm và bảo vật; điểm gốc chỉ tăng nhẹ. */
@@ -2999,7 +3193,7 @@ const BOSS={x:170,y:345,lp:8000,gold:500};
 function tStars(k){ return (prof.tour.stars[k]|0); }
 function regionOpen(el){ if(el===prof.starter||(!REG[prof.starter]&&el==='moc')) return true; return ADJ.some(a=>(a[0]===el&&tStars(a[1]+'-2')>0)||(a[1]===el&&tStars(a[0]+'-2')>0)); }
 // ----- Vận hành: version.json trên trang web giữ số bản mới nhất, lịch bảo trì và công tắc góp ý -----
-const VER=9; let SV=null, svReady=false, svAt=0, fbKind='bug', fbText='', fbBusy=false;
+const VER=10; let SV=null, svReady=false, svAt=0, fbKind='bug', fbText='', fbBusy=false;
 function dayOf(ms){ const d=new Date(ms); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
 function hm(ms){ const d=new Date(ms), p=x=>(x<10?'0':'')+x; return p(d.getHours())+':'+p(d.getMinutes()); }
 function checkVer(){ if(!NET||typeof fetch!=='function') return Promise.resolve();
@@ -3098,6 +3292,10 @@ function kwList(c){
   if(c.fly) add('fly',/Bay|Flying/,(__E?'Flying: attacks LP directly over the opposing monster; that monster can only destroy it with higher ATK.':'Bay: đánh thẳng vào điểm gốc qua đầu quái đối diện; quái đối diện chỉ hủy được nó nếu Công cao hơn.'));
   if(c.elusive) add('elu',/Lẩn|Elusive/,(__E?'Elusive: cannot be targeted by the opponent\'s spells and effects.':'Lẩn: không bị phép và hiệu ứng của đối thủ nhắm tới.'));
   if(c.pierce) add('prc',/Xuyên giáp|Pierce/,(__E?'Pierce: its damage cannot be reduced or blocked, even by Guard; this monster cannot be frozen.':'Xuyên giáp: sát thương của nó không bị giảm hay chặn, xuyên cả thế Thủ; quái này không bị đóng băng.'));
+  if(c.el==='yt') add('exm',/[Kk]hám (?=\d)|[Ee]xamine (?=\d)/,(__E?'Examine: you see that card in the opponent\'s hand. If they play it next turn, a monster gets −300 ATK and a spell costs 1 more energy. Holding it past that turn removes the effect.':'Khám: nhìn thấy lá đó trên tay đối thủ. Lượt sau nếu họ ra lá đó thì quái bị −300 Công, phép tốn thêm 1 năng lượng. Giữ lại qua lượt sau thì thôi.'));
+  if(c.fit) add('fit',/Khỏe \d+|Fit \d+/,(__E?'Fit: each time you heal LP, this monster permanently gains the ATK written on the card.':'Khỏe: mỗi lần bạn hồi điểm gốc, quái này được cộng vĩnh viễn số Công ghi trên lá.'));
+  if(c.el==='tx') add('trp',/cuốc|trips?\b/,(__E?'Trips: each time one of your Driver monsters changes lanes you get 1 trip. 3 trips: draw 1 card and gain 1 energy next turn.':'Cuốc: mỗi lần quái tộc Tài Xế của bạn đổi làn là 1 cuốc. Đủ 3 cuốc: rút 1 lá và lượt sau có thêm 1 năng lượng.'));
+  if(c.el==='gv') add('cls',/[Hh]ọc trò|[Pp]upils?\b/,(__E?'Pupil: goes up 1 grade at the end of each turn, up to grade 5. Grades 2 and 3 give +200 ATK each, grades 4 and 5 give +400 ATK each.':'Học trò: cuối mỗi lượt tự lên 1 lớp, tối đa lớp 5. Lên lớp 2, 3 mỗi lớp +200 Công; lên lớp 4, 5 mỗi lớp +400 Công.'));
   add('psn',/độc|poison/i,(__E?'Poison: stacks all game (up to ':'Độc: cộng dồn cả ván (tối đa ')+Game.PSN_MAX+(__E?'); at the end of each turn you lose LP equal to your poison.':'), cuối mỗi lượt mất điểm gốc bằng số độc đang mang.'));
   return k;
 }
@@ -3109,7 +3307,7 @@ function tapText(c){
   hit.forEach(h=>{ t=t.slice(0,h.at)+'<button class="kwt" data-a="kw" data-k="'+h.id+'" aria-expanded="'+(kwOpen===h.id)+'">'+h.s+'</button>'+t.slice(h.at+h.s.length); });
   return t+skillText(c);
 }
-function fullText(c){ const ex=kwList(c).filter(k=>k.id!=='psn'&&k.id!=='frz').map(k=>k.x); return plainText(c)+(ex.length?' ('+ex.join(' ')+')':''); }
+function fullText(c){ const ex=kwList(c).filter(k=>['psn','frz','exm','fit','trp','cls'].indexOf(k.id)<0).map(k=>k.x); return plainText(c)+(ex.length?' ('+ex.join(' ')+')':''); }
 const ARTSET={}; (window.ARTIDS||'').split(' ').forEach(k=>{ if(k) ARTSET[k]=1; });
 function face(id,o){
   const c=C[id]; o=o||{};
@@ -3236,7 +3434,7 @@ window.__mus=()=>({mood:MUS.mood,want:MUS.want,notes:MUS.notes,state:ac?ac.state
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&ac&&MUS.gain) MUS.next=ac.currentTime+.05; });
 
 /* ---------- Hiệu ứng hình ảnh: tia đòn, mảnh vỡ, cắt cảnh Trùm ---------- */
-const GLY={kim:'⚔️',moc:'🍃',thuy:'💧',hoa:'🔥',tho:'🪨',am:'🌑',duong:'✨',phong:'💨',loi:'⚡',bang:'❄️',doc:'☠️',so:'🔢',dan:'⚗️',vo:'💥'};
+const GLY={kim:'⚔️',moc:'🍃',thuy:'💧',hoa:'🔥',tho:'🪨',am:'🌑',duong:'✨',phong:'💨',loi:'⚡',bang:'❄️',doc:'☠️',so:'🔢',dan:'⚗️',yt:'🩺',tx:'🚕',gv:'🎓',vo:'💥'};
 const calm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 const vfxL=document.createElement('div'); vfxL.id='vfx'; vfxL.setAttribute('aria-hidden','true'); document.body.appendChild(vfxL);
 function canFx(){ return !calm&&!!vfxL.animate; }
@@ -3578,20 +3776,21 @@ function prepTurn(){
 function energyNow(){
   const total=Game.energy(S,ME); let spent=0;
   for(const t of ['mon','spell']) for(let l=0;l<3;l++) if(plan[t][l]!=null) spent+=Game.costAt(S,ME,S.players[ME].hand[plan[t][l]],l);
-  if(plan.move) spent++;
+  if(plan.move) spent+=Game.moveCost(S,ME,plan.move[0]);
   if(plan.skill!=null){ const g=myMon(plan.skill); if(g&&C[g.c].skill) spent+=C[g.c].skill.cost; }
   return {total:total,spent:spent,left:total-spent};
 }
 // Quái của mình đang đứng ở làn l trong lúc xếp bài (đã tính việc dời làn)
-function myMon(l){ const M=S.players[ME].mon; if(plan.move){ if(plan.move[1]===l) return M[plan.move[0]]; if(plan.move[0]===l) return null; } return M[l]; }
+function myMon(l){ const M=S.players[ME].mon; if(plan.move){ if(plan.move[1]===l) return M[plan.move[0]]; if(plan.move[0]===l) return M[plan.move[1]]; } return M[l]; }
 function elAt(l){ if(plan.mon[l]!=null) return C[S.players[ME].hand[plan.mon[l]]].el; const g=myMon(l); return g?C[g.c].el:null; }
 function synAt(p,l,planning){ const get=k=>{ if(k<0||k>2) return null; if(planning&&p===ME) return elAt(k); const g=S.players[p].mon[k]; return g?C[g.c].el:null; }; const e=get(l); if(!e) return 0; return (get(l-1)===e?1:0)+(get(l+1)===e?1:0); }
 function finalT(){ return !!(S&&S.turn>=Game.FINAL_TURN); }
 function defAt(l){ if(finalT()) return false; if(plan.def[l]!=null) return plan.def[l]; if(plan.mon[l]!=null) return false; const g=myMon(l); return !!(g&&g.def); }
-function canMove(l,d){ const t=l+d, g=myMon(l); return !!g&&!plan.move&&plan.mon[l]==null&&!(g.frz>0)&&t>=0&&t<3&&!S.players[ME].mon[t]&&plan.mon[t]==null&&energyNow().left>=1; }
+function canMove(l,d){ const t=l+d; return !plan.move&&plan.mon[l]==null&&t>=0&&t<3&&plan.mon[t]==null&&Game.canMove(S,ME,l,t)&&energyNow().left>=Game.moveCost(S,ME,l); }
+function swapped(l){ return !!(plan.move&&S.players[ME].mon[plan.move[1]]&&(plan.move[0]===l||plan.move[1]===l)); }
 function canDrop(t,l){
   if(!sel||playing||S.winner!=null||plan[t][l]!=null) return false;
-  if(t==='mon'&&plan.move&&plan.move[1]===l) return false;
+  if(t==='mon'&&plan.move&&(plan.move[1]===l||swapped(l))) return false;
   const e=energyNow(), hand=S.players[ME].hand;
   if(sel.from==='hand'){ const id=hand[sel.i]; return kind(id)===t&&Game.costAt(S,ME,id,l)<=e.left; }
   if(sel.from==='plan'){ if(sel.t!==t) return false; const id=hand[plan[sel.t][sel.l]]; return Game.costAt(S,ME,id,l)-Game.costAt(S,ME,id,sel.l)<=e.left; }
@@ -3620,6 +3819,7 @@ function slotHTML(st,p,t,l,planning){
   if(planning&&p===ME&&canDrop(t,l)) cls+=' drop';
   if(here&&(t==='mon'||f.spell)) cls+=' hot';
   if(t==='mon'&&planning&&!playing){ const n=synAt(p,l,true); if(n&&!(p===AI&&!g0)) extra+=(__E?'<span class="synb" title="Synergy">⛓+':'<span class="synb" title="Hợp lực">⛓+')+(n*Game.SYN)+'</span>'; if(p===ME&&plan.skill===l&&g0&&plan.mon[l]==null) extra+='<span class="skb">✦ '+C[g0.c].skill.name+'</span>'; }
+  if(t==='mon'&&g0&&g0.cls&&!(planning&&p===ME&&plan.mon[l]!=null)) extra+='<span class="clb" aria-label="'+(__E?'Grade ':(__E?'Grade ':'Lớp '))+g0.cls+'">🎓'+g0.cls+'</span>';
   if(t==='mon'&&g0&&g0.frz>0) cls+=' frz';
   if(t==='mon'&&isDef&&(g0||(planning&&p===ME&&plan.mon[l]!=null))&&!(g0&&g0.frz>0&&plan.mon[l]==null)){ cls+=' def'; extra+=(__E?'<span class="dfb">🛡️ Guard</span>':'<span class="dfb">🛡️ Thủ</span>'); }
   if(t==='mon'&&P.fort[l]) cls+=' fort'; else if(t==='mon'&&P.mirror&&P.mirror[l]) cls+=' mirror';
@@ -3633,7 +3833,7 @@ function whoHTML(st,p){
   if(f.p===p&&f.heal) fl='<span class="float heal">+'+f.heal+'</span>';
   const right=p===AI?(__E?'<span class="backs" aria-label="CPU holds ':'<span class="backs" aria-label="Máy cầm ')+P.hand.length+(__E?' cards">':' lá">')+'<i></i>'.repeat(Math.min(P.hand.length,6))+'</span>':'<span class="backs"><i class="bk bk-'+((prof&&prof.back)||'std')+(__E?'"></i>Deck ':'"></i>Chồng bài ')+P.deck.length+'</span>';
   const rel=(P.relics||[]).map(r=>'<span title="'+Game.RELICS[r].name+'">'+Game.RELICS[r].icon+'</span>').join('');
-  return '<div class="who w'+p+' el-'+P.el+'"><span class="tag"><span class="nm">'+P.name+' <small>· '+elsLabel((P.els||[P.el]).slice(0,2))+'</small></span>'+(rel?'<span class="rels">'+rel+'</span>':'')+(P.poison>0?(__E?'<span class="badge" aria-label="Poison">☠ ':'<span class="badge" aria-label="Độc">☠ ')+P.poison+'</span>':'')+(P.noheal>0?(__E?'<span class="badge curse">Curse ':'<span class="badge curse">Nguyền ')+P.noheal+'</span>':'')+(p===AI&&botEmote?'<span class="bubble">'+botEmote+'</span>':'')+'</span><div class="lp'+(f.p===p&&f.hit?' hit':'')+'"><u style="width:'+w+'%"></u><i style="width:'+w+'%"></i><b>'+Math.max(0,P.lp)+'</b>'+fl+'</div>'+right+'</div>';
+  return '<div class="who w'+p+' el-'+P.el+'"><span class="tag"><span class="nm">'+P.name+' <small>· '+elsLabel((P.els||[P.el]).slice(0,2))+'</small></span>'+(rel?'<span class="rels">'+rel+'</span>':'')+(P.poison>0?(__E?'<span class="badge" aria-label="Poison">☠ ':'<span class="badge" aria-label="Độc">☠ ')+P.poison+'</span>':'')+(P.noheal>0?(__E?'<span class="badge curse">Curse ':'<span class="badge curse">Nguyền ')+P.noheal+'</span>':'')+(P.el==='tx'||P.trip?'<span class="badge trp" aria-label="'+(__E?'Trips ':(__E?'Trips ':'Cuốc '))+(P.trip||0)+'/'+Game.TRIPS+'">🚕 '+(P.trip||0)+'/'+Game.TRIPS+'</span>':'')+(p===AI&&botEmote?'<span class="bubble">'+botEmote+'</span>':'')+'</span><div class="lp'+(f.p===p&&f.hit?' hit':'')+'"><u style="width:'+w+'%"></u><i style="width:'+w+'%"></i><b>'+Math.max(0,P.lp)+'</b>'+fl+'</div>'+right+'</div>';
 }
 function tbgHTML(st,p){ if(!st.terr) return ''; const f=fx||{}; return '<div class="tbg'+(p===AI?' top':'')+'">'+[0,1,2].map(l=>{ const id=Game.terrOn(st,l); return '<i class="'+(id?'tg t-'+id:'')+(f.terr===l?' new':'')+'"></i>'; }).join('')+'</div>'; }
 const TSHORT={lava:(__E?'End of turn: monsters −100 ATK':'Cuối lượt: quái −100 Công'),spring:(__E?'End of turn: heal 100':'Cuối lượt: hồi 100'),canyon:(__E?'Monsters ≤1000: +300 ATK':'Quái ≤1000: +300 Công'),peak:(__E?'Monsters ≥1200: +200 ATK':'Quái ≥1200: +200 Công'),fog:(__E?'Spells have no effect':'Phép mất tác dụng'),arena:(__E?'Direct attack +300':'Đánh thẳng +300'),fortress:(__E?'Battle damage −300':'Sát thương trận −300'),mine:(__E?'On kill: +5 gold':'Hủy quái: +5 vàng'),swamp:(__E?'New monster: no attack':'Quái mới: chưa đánh'),market:(__E?'Cards here cost −1':'Lá đặt đây −1 giá'),forge:(__E?'New monster +200 ATK':'Quái mới +200 Công')};
@@ -3642,20 +3842,22 @@ function terrHTML(st){
   return '<div class="lanes terr">'+[0,1,2].map(l=>{ const id=Game.terrOn(st,l), f=fx||{};
     return id?'<button class="tr on'+(f.terr===l?' new':'')+'" data-a="terr" data-l="'+l+(__E?'" aria-label="Terrain of lane ':'" aria-label="Địa hình làn ')+(l+1)+': '+Game.TERR[id].name+'. '+Game.TERR[id].text+'"><b>'+Game.TERR[id].icon+' '+Game.TERR[id].name+'</b><small>'+TSHORT[id]+'</small></button>':'<button class="tr" data-a="terr" data-l="'+l+(__E?'"><b>?</b><small>revealed on turn ':'"><b>?</b><small>lộ ở lượt ')+(l+1)+'</small></button>'; }).join('')+'</div>';
 }
+function seenOf(p){ const P=S&&S.players[p]; return P&&P.seen?P.seen.filter(id=>P.hand.indexOf(id)>=0):[]; }
+function seenLine(){ const a=seenOf(AI); return a.length?(__E?'<b>🩺 Seen in their hand:</b> ':'<b>🩺 Đã khám tay địch:</b> ')+a.map(id=>C[id].name).join(', ')+'<br>':''; }
 function infoHTML(){
   if(playing){
     const a=logs[logs.length-1]||'', b=logs[logs.length-2]||'';
     return '<div class="txt"><div class="log0">'+b+'</div><div class="log1">'+a+'</div></div><button class="act" data-a="fast">'+(fast?(__E?'Slow down':'Chậm lại'):(__E?'Fast forward':'Tua nhanh'))+'</button>';
   }
-  if(!sel) return '<div class="txt hint">'+(summary?'<b>'+summary+'</b><br>':'')+(__E?'Tap a card in your hand, then a glowing slot to place it. Tap your monster on the field to switch Attack/Guard or move lanes. 1 unspent energy carries over.</div>':'Chạm lá trên tay rồi chạm ô sáng để đặt. Chạm quái của bạn trên sân để chuyển Công/Thủ hoặc dời làn. Dư năng lượng thì mang 1 sang lượt sau.</div>');
+  if(!sel) return '<div class="txt hint">'+(summary?'<b>'+summary+'</b><br>':'')+seenLine()+(__E?'Tap a card in your hand, then a glowing slot to place it. Tap your monster on the field to switch Attack/Guard or move lanes. 1 unspent energy carries over.</div>':'Chạm lá trên tay rồi chạm ô sáng để đặt. Chạm quái của bạn trên sân để chuyển Công/Thủ hoặc dời làn. Dư năng lượng thì mang 1 sang lượt sau.</div>');
   if(sel.from==='terr'){ const id=Game.terrOn(S,sel.l); return '<div class="txt">'+(id?'<b>'+Game.TERR[id].icon+' '+Game.TERR[id].name+(__E?'</b> <span class="meta" style="color:var(--mute)">Terrain of lane ':'</b> <span class="meta" style="color:var(--mute)">Địa hình làn ')+(sel.l+1)+'</span><p>'+Game.TERR[id].text+'</p>':(__E?'<b>Terrain of lane ':'<b>Địa hình làn ')+(sel.l+1)+(__E?'</b><p>Hidden. It is revealed on turn ':'</b><p>Chưa lộ. Sẽ lộ ở lượt ')+(sel.l+1)+(__E?' and only takes effect from then.</p>':' và từ đó mới có tác dụng.</p>'))+'</div>'; }
   let id, extra='', act='';
-  if(sel.from==='hand'){ id=S.players[ME].hand[sel.i]; }
+  if(sel.from==='hand'){ id=S.players[ME].hand[sel.i]; if(seenOf(ME).indexOf(id)>=0) extra=' · '+(C[id].type==='s'?(__E?'examined: +1 cost':'bị khám: +1 giá'):(__E?'examined: −300 ATK on entry':'bị khám: −300 Công khi ra sân')); }
   else if(sel.from==='plan'){ id=S.players[ME].hand[plan[sel.t][sel.l]]; act=(__E?'<div class="acts"><button class="act" data-a="back">Back to hand</button>':'<div class="acts"><button class="act" data-a="back">Rút về tay</button>')+(sel.t==='mon'?'<button class="act" data-a="stance"'+(finalT()?' disabled':'')+'>'+(finalT()?(__E?'Final stand: no Guard':'Tử chiến: hết Thủ'):defAt(sel.l)?(__E?'To Attack':'Về thế Công'):(__E?'Guard':'Thế Thủ'))+'</button>':'')+'</div>'; }
   else if(sel.from==='own'){ const g=myMon(sel.l); if(!g){ sel=null; return infoHTML(); } id=g.c; if(Game.eff(g)!==C[id].atk) extra=(__E?' · current ATK ':' · Công hiện tại ')+Game.eff(g); extra+=defAt(sel.l)?(__E?' · on Guard (+':' · đang Thủ (+')+Game.DEF_BONUS+(__E?' when attacked)':' khi bị đánh)'):'';
-    const mv=plan.move&&plan.move[1]===sel.l, sk=C[id].skill; let skb='';
+    const mv=plan.move&&(plan.move[1]===sel.l||swapped(sel.l)), mc0=mv?0:Game.moveCost(S,ME,sel.l), sk=C[id].skill; let skb='';
     if(sk){ const armed=plan.skill===sel.l; if(g.used) extra+=(__E?' · skill used':' · đã dùng chiêu'); else skb='<button class="act hl2" data-a="skill"'+(armed||(!g.fresh&&energyNow().left>=sk.cost)?'':' disabled')+'>'+(armed?(__E?'Cancel skill':'Bỏ chiêu'):(g.fresh?(__E?'Skill: next turn':'Chiêu: lượt sau'):'✦ '+sk.name+' ('+sk.cost+')'))+'</button>'; }
-    act='<div class="acts">'+skb+'<button class="act" data-a="stance"'+(g.frz>0||finalT()?' disabled':'')+'>'+(finalT()?(__E?'Final stand: no Guard':'Tử chiến: hết Thủ'):defAt(sel.l)?(__E?'To Attack':'Về thế Công'):(__E?'Guard':'Thế Thủ'))+'</button>'+(mv?(__E?'<button class="act" data-a="unmove">Cancel move</button>':'<button class="act" data-a="unmove">Hủy dời</button>'):'<div class="mv"><button class="act" data-a="mv" data-d="-1"'+(canMove(sel.l,-1)?'':' disabled')+(__E?' aria-label="Move to the left lane, costs 1 energy">← Move</button><button class="act" data-a="mv" data-d="1"':' aria-label="Dời sang làn trái, tốn 1 năng lượng">← Dời</button><button class="act" data-a="mv" data-d="1"')+(canMove(sel.l,1)?'':' disabled')+(__E?' aria-label="Move to the right lane, costs 1 energy">Move →</button></div>':' aria-label="Dời sang làn phải, tốn 1 năng lượng">Dời →</button></div>'))+'</div>'; }
+    act='<div class="acts">'+skb+'<button class="act" data-a="stance"'+(g.frz>0||finalT()?' disabled':'')+'>'+(finalT()?(__E?'Final stand: no Guard':'Tử chiến: hết Thủ'):defAt(sel.l)?(__E?'To Attack':'Về thế Công'):(__E?'Guard':'Thế Thủ'))+'</button>'+(mv?(__E?'<button class="act" data-a="unmove">Cancel move</button>':'<button class="act" data-a="unmove">Hủy dời</button>'):'<div class="mv"><button class="act" data-a="mv" data-d="-1"'+(canMove(sel.l,-1)?'':' disabled')+' aria-label="'+(mc0?(__E?'Move one lane left, costs 1 energy':'Dời sang làn trái, tốn 1 năng lượng'):(__E?'Move one lane left, free':'Dời sang làn trái, miễn phí'))+'">← '+(mc0?(__E?'Move':'Dời'):(__E?'Free move':'Dời miễn phí'))+'</button><button class="act" data-a="mv" data-d="1"'+(canMove(sel.l,1)?'':' disabled')+' aria-label="'+(mc0?(__E?'Move one lane right, costs 1 energy':'Dời sang làn phải, tốn 1 năng lượng'):(__E?'Move one lane right, free':'Dời sang làn phải, miễn phí'))+'">'+(mc0?(__E?'Move':'Dời'):(__E?'Free move':'Dời miễn phí'))+' →</button></div>')+'</div>'; }
   else { id=sel.id; if(sel.atk!=null&&sel.atk!==C[id].atk) extra=(__E?' · current ATK ':' · Công hiện tại ')+sel.atk; if(sel.left) extra=(__E?' · left: ':' · còn ')+sel.left+(__E?' turns':' lượt'); }
   const c=C[id], stn=sel.from==='own'?(myMon(sel.l)||{}).st|0:(sel.from==='hand'||sel.from==='plan')?myst(id):0;
   if(stn) extra+=' · '+'★'.repeat(stn)+' (+'+stn*Game.STAR_ATK+(__E?' ATK)':' Công)');
@@ -3673,7 +3875,7 @@ function render(){
   for(let i=0;i<hand.length;i++){
     if(used[i]) continue;
     const k=C[hand[i]].cost, dim=planning&&Math.min(Game.costAt(S,ME,hand[i],0),Game.costAt(S,ME,hand[i],1),Game.costAt(S,ME,hand[i],2))>en.left;
-    hh+='<button class="hc'+(sel&&sel.from==='hand'&&sel.i===i?' sel':'')+(dim?' dim':'')+'" data-a="hand" data-i="'+i+'" aria-label="'+C[hand[i]].name+(__E?', cost ':', giá ')+k+'">'+face(hand[i],{cost:k,st:myst(hand[i])})+'</button>';
+    hh+='<button class="hc'+(sel&&sel.from==='hand'&&sel.i===i?' sel':'')+(dim?' dim':'')+'" data-a="hand" data-i="'+i+'" aria-label="'+C[hand[i]].name+(__E?', cost ':', giá ')+k+'">'+face(hand[i],{cost:k+(planning&&C[hand[i]].type==='s'&&seenOf(ME).indexOf(hand[i])>=0?1:0),st:myst(hand[i])})+(planning&&seenOf(ME).indexOf(hand[i])>=0?'<span class="snb" aria-label="'+(__E?'Examined':(__E?'Examined':'Bị khám'))+'">🩺</span>':'')+'</button>';
   }
   if(!hh) hh='<div class="hc empty"></div>';
   const seal=playing?(__E?'<button class="seal busy" data-a="skip">Skip</button>':'<button class="seal busy" data-a="skip">Bỏ qua</button>'):'<button class="seal" data-a="bam"'+(S.winner!=null?' disabled':'')+(__E?'>FIGHT</button>':'>ĐẤU</button>');
@@ -4012,13 +4214,16 @@ function renderLayer(){
   } else if(overlay==='rules'){
     h=(__E?'<div class="sheet"><h2>Rules</h2><div class="scroll"><ol class="rules">':'<div class="sheet"><h2>Luật chơi</h2><div class="scroll"><ol class="rules">')+
       (__E?'<li>Each side has ':'<li>Mỗi bên ')+Game.START_LP+(__E?' LP and a 15-card deck. You start with ':' điểm gốc, bộ bài 15 lá. Đầu ván cầm ')+Game.HAND_START+(__E?' cards, draw ':' lá, mỗi lượt rút ')+Game.DRAW+(__E?' each turn, and hold at most ':' lá, tay tối đa ')+Game.HAND+(__E?'. When the deck runs out, the graveyard is shuffled into a new deck.</li>':' lá. Hết chồng bài thì xáo mộ bài làm chồng mới.</li>')+
-      (__E?'<li>Energy: 2 on turn 1, +1 each turn, up to ':'<li>Năng lượng: lượt 1 có 2, mỗi lượt thêm 1, tối đa ')+Game.MAX_EN+(__E?'. Each card shows its cost in the corner. Unspent energy is lost.</li>':'. Mỗi lá có giá ghi ở góc. Năng lượng không dùng hết thì mất.</li>')+
-      (__E?'<li>Cards: each clan has more than 50 cards, unlocked over time from that clan\'s packs. A deck is only 15 cards, so you choose your own way to play. Mid-level and stronger opponents use expanded cards too.</li>':'<li>Lá bài: mỗi tộc có hơn 50 lá, mở dần bằng gói bài của tộc đó. Bộ bài chỉ 15 lá nên bạn tự chọn hướng đánh của mình. Đối thủ từ mức trung trở lên cũng dùng các lá mở rộng.</li>')+
+      (__E?'<li>Energy: 2 on turn 1, +1 each turn, up to ':'<li>Năng lượng: lượt 1 có 2, mỗi lượt thêm 1, tối đa ')+Game.MAX_EN+(__E?'. Each card shows its cost in the corner. If you have energy left over, you get 1 extra next turn.</li>':'. Mỗi lá có giá ghi ở góc. Lượt nào còn dư thì lượt sau có thêm 1.</li>')+
+      (__E?'<li>Cards: each tribe has from 20 to over 50 cards, unlocked with its own packs. A deck holds only 15 cards, so you choose your own style. Opponents from medium level up also use the extra cards.</li>':'<li>Lá bài: mỗi tộc có từ 20 tới hơn 50 lá, mở dần bằng gói bài của tộc đó. Bộ bài chỉ 15 lá nên bạn tự chọn hướng đánh của mình. Đối thủ từ mức trung trở lên cũng dùng các lá mở rộng.</li>')+
       (__E?'<li>Bosses: each clan has one Boss costing 4 to 6, and a deck may hold only 1 Boss. Fast clans (':'<li>Trùm: mỗi tộc có một lá Trùm giá 4 đến 6, mỗi bộ bài chỉ được 1 Trùm. Tộc nhanh (')+HAN.hoa+', '+HAN.phong+(__E?') bring their Boss out early to end the game; slow clans (':') ra Trùm sớm để kết thúc ván; tộc chậm (')+HAN.bang+', '+HAN.tho+', '+HAN.duong+', '+HAN.am+(__E?') defend and save energy for a Boss that turns the game. See "How to play" for each clan in the Collection.</li>':') thủ và tích năng lượng để ra Trùm lật kèo. Xem Cách chơi từng tộc trong Bộ sưu tập.</li>')+
       (__E?'<li>Guard: tap your monster to switch Attack/Guard (free, stays until changed). A monster on Guard deals no damage and gets +':'<li>Thế Thủ: chạm quái của bạn để chuyển Công/Thủ (miễn phí, giữ tới khi đổi lại). Quái Thủ không gây sát thương, được +')+Game.DEF_BONUS+(__E?' when attacked; if it loses you lose no LP, if it wins the difference bounces back to the opponent. Pierce goes through Guard. A monster on Guard blocks Flying monsters. From turn ':' khi bị đánh; nếu thua bạn không mất điểm gốc, nếu thắng thì chênh lệch dội lại vào đối thủ. Xuyên giáp xuyên được thế Thủ. Quái Thủ chặn được quái Bay. Từ lượt ')+Game.FINAL_TURN+(__E?' it is the Final stand: every monster returns to Attack and nobody can Guard any more.</li>':' là Tử chiến: mọi quái trở về thế Công, không ai đứng Thủ được nữa.</li>')+
       (__E?'<li>Synergy: a monster next to a same-clan monster gets +100 ATK per neighbour. A spell placed in the same lane as your same-clan monster is 100 stronger.</li>':'<li>Hợp lực: quái đứng cạnh quái cùng tộc được +100 Công cho mỗi quái bên cạnh. Phép đặt cùng làn với quái cùng tộc của bạn mạnh thêm 100.</li>')+
       (__E?'<li>Boss skills: each Boss has one skill, usable once per game for 2 energy, from the turn after it is summoned. Tap the Boss on the field to choose it.</li>':'<li>Chiêu của Trùm: mỗi Trùm có một chiêu dùng một lần mỗi ván, giá 2 năng lượng, dùng được từ lượt sau khi ra sân. Chạm Trùm trên sân để chọn.</li>')+
       (__E?'<li>Moving: pay 1 energy to move one monster to an adjacent empty lane, once per turn.</li>':'<li>Dời làn: tốn 1 năng lượng để chuyển một quái sang làn trống bên cạnh, mỗi lượt một lần.</li>')+
+      (__E?'<li>Vehicles (Drivers tribe): moving costs no energy and they can swap places with the monster next to them, still once per turn. Each lane change is 1 trip; 3 trips draw 1 card and give 1 more energy next turn.</li>':'<li>Xe (tộc Tài Xế): dời làn không tốn năng lượng và đổi chỗ được với quái bên cạnh, vẫn mỗi lượt một lần. Mỗi lần xe đổi làn là 1 cuốc; đủ 3 cuốc thì rút 1 lá và lượt sau có thêm 1 năng lượng.</li>')+
+      (__E?'<li>Pupils (Teachers tribe): go up 1 grade at the end of each turn, up to grade 5. Grades 2 and 3 give +200 ATK each; grades 4 and 5 give +400 ATK each.</li>':'<li>Học trò (tộc Giáo Viên): cuối mỗi lượt lên 1 lớp, tối đa lớp 5. Lớp 2, 3 mỗi lớp +200 Công; lớp 4, 5 mỗi lớp +400 Công.</li>')+
+      (__E?'<li>Examine (Medics tribe): see a card in the opponent\'s hand. If they play it next turn, a monster gets −300 ATK and a spell costs 1 more energy. Fit: each time you heal LP, monsters with Fit permanently gain ATK.</li>':'<li>Khám (tộc Y Tế): nhìn thấy lá trên tay đối thủ. Lượt sau họ ra lá đó thì quái bị −300 Công, phép tốn thêm 1 năng lượng. Khỏe: mỗi lần bạn hồi điểm gốc, quái có chữ Khỏe tăng Công vĩnh viễn.</li>')+
       (__E?'<li>Saving energy: if you end a turn with energy left, you get 1 extra next turn. At the start you may swap up to 2 cards from your hand.</li>':'<li>Giữ năng lượng: lượt nào còn dư năng lượng thì lượt sau có thêm 1. Đầu ván được đổi tối đa 2 lá trên tay.</li>')+
       (__E?'<li>Freeze: a frozen monster cannot attack or guard; the opposing monster strikes past it for up to 300 to LP.</li>':'<li>Đóng băng: quái bị đóng băng không đánh, không thủ; quái đối diện đánh lướt qua nó, gây tối đa 300 vào điểm gốc.</li>')+
       (__E?'<li>The field has 3 lanes, each with one monster slot and one spell slot. Placing a new monster on an old one sends the old one to the graveyard.</li>':'<li>Sân có 3 làn. Mỗi làn một ô quái và một ô phép. Đặt quái mới đè lên quái cũ thì quái cũ vào mộ.</li>')+
@@ -4150,8 +4355,8 @@ document.addEventListener('click',function(ev){
   if(a==='again'){ const m=S.meta||{}; if(m.mode==='rank'){ showHome(); findMatch(); } else if(m.mode==='land'){ if(prof.land&&prof.land.bo) startLand(); else { overlay='tour'; showHome(true); render(); } } else startGame(prof.opp); return; }
   if(a==='lang'){ try{ localStorage.setItem('vld-lang',LANG_EN?'vi':'en'); }catch(e){} location.reload(); return; }
   if(a==='stance'){ if(!sel||playing||finalT()) return; const l=sel.l, g=myMon(l); if(sel.from==='own'&&g&&g.frz>0) return; plan.def[l]=!defAt(l); sfx.place(); render(); return; }
-  if(a==='mv'){ if(!sel||sel.from!=='own'||playing) return; const l=sel.l, d=+b.dataset.d; if(!canMove(l,d)) return; plan.move=[l,l+d]; plan.def[l+d]=plan.def[l]; plan.def[l]=null; if(plan.skill===l) plan.skill=l+d; sel={from:'own',l:l+d}; sfx.place(); render(); return; }
-  if(a==='unmove'){ if(!plan.move||playing) return; const f0=plan.move[0], t0=plan.move[1]; if(plan.mon[f0]==null) plan.def[f0]=plan.def[t0]; plan.def[t0]=null; if(plan.skill===t0) plan.skill=plan.mon[f0]==null?f0:null; plan.move=null; sel=plan.mon[f0]==null?{from:'own',l:f0}:null; sfx.back(); render(); return; }
+  if(a==='mv'){ if(!sel||sel.from!=='own'||playing) return; const l=sel.l, d=+b.dataset.d; if(!canMove(l,d)) return; { const a=defAt(l), b=defAt(l+d), sw=!!S.players[ME].mon[l+d]; plan.move=[l,l+d]; plan.def[l+d]=a; plan.def[l]=sw?b:null; if(plan.skill===l) plan.skill=l+d; else if(plan.skill===l+d) plan.skill=l; } sel={from:'own',l:l+d}; sfx.place(); render(); return; }
+  if(a==='unmove'){ if(!plan.move||playing) return; const f0=plan.move[0], t0=plan.move[1]; if(swapped(f0)){ const q=plan.def[f0]; plan.def[f0]=plan.def[t0]; plan.def[t0]=q; if(plan.skill===t0) plan.skill=f0; else if(plan.skill===f0) plan.skill=t0; } else { if(plan.mon[f0]==null) plan.def[f0]=plan.def[t0]; plan.def[t0]=null; if(plan.skill===t0) plan.skill=plan.mon[f0]==null?f0:null; } plan.move=null; sel=plan.mon[f0]==null?{from:'own',l:f0}:null; sfx.back(); render(); return; }
   if(a==='skill'){ if(!sel||sel.from!=='own'||playing) return; const l=sel.l, g=myMon(l); if(!g||!C[g.c].skill||g.used||g.fresh) return; if(plan.skill===l) plan.skill=null; else if(energyNow().left>=C[g.c].skill.cost) plan.skill=l; sfx.place(); render(); return; }
   if(a==='mulltog'){ const i=+b.dataset.i, k=mullSel.indexOf(i); if(k>=0) mullSel.splice(k,1); else if(mullSel.length<2) mullSel.push(i); sfx.flip(); render(); return; }
   if(a==='mullok'){ if(isPvp()){ pvMull(); return; } if(S&&!S.mull){ Game.mulligan(S,ME,mullSel,Math.random); S.mull=true; mullSel=[]; overlay=null; sfx.place(); saveCur(); startClock(); render(); } return; }
@@ -4401,7 +4606,7 @@ function pvMull(){
 function pvSend(){
   const x=pv; if(!x||x.sent||!S.mull) return; x.sent=true; stopClock(); waitBot=true; sel=null; if(overlay==='leave') overlay=null;
   plan.spent=energyNow().spent; plan.rz=S.pend|0; const myRz=plan.rz; render();
-  xch(x,S.turn+1,plan,100000).then(v=>{ if(pv!==x||!S||S.winner!=null) return; waitBot=false;
+  xch(x,S.turn+1,plan,85000).then(v=>{ if(pv!==x||!S||S.winner!=null) return; waitBot=false;
     if(S.meta.mode==='rank'){ const fz=v&&(v.rz===1||v.rz===2)?v.rz:0; if(myRz||fz) stakeApply(myRz,fz); }
     const p=Game.checkPlan(S,AI,v); if(!p){ foeGone((__E?'Your opponent sent an illegal move.':'Đối thủ gửi nước đi sai luật.'),x); return; }
     if(overlay==='leave') overlay=null; runTurn(p,seedRng(x.seed),x.side==='b'); }).catch(e=>pvFail(x,e));
@@ -4427,12 +4632,12 @@ function netMatch(){
         const ok=await NET.tx(async t=>{ const a=await t.get('queue/'+my), b=await t.get('queue/'+r.id); if(!a||!a.open||!b||!b.open||stop()) return false; t.set('pvp/'+mid,info); t.update('queue/'+r.id,{open:false,m:mid}); t.update('queue/'+my,{open:false,m:mid}); return true; }).catch(()=>false);
         if(ok){ go(mid,'a',info); return; } if(stop()) return;
       }
-      if(Date.now()-t0>15000){
+      if(Date.now()-t0>=13400){
         const mid=await NET.tx(async t=>{ const a=await t.get('queue/'+my); if(a&&a.m) return a.m; if(a) t.del('queue/'+my); return ''; });
         if(stop()) return; if(mid){ joined(mid); return; }
         leaveQueue(); botMatch(); return;
       }
-      m.t=setTimeout(look,2500+Math.random()*1500);
+      m.t=setTimeout(look,Math.min(2500+Math.random()*1500,Math.max(50,13450-(Date.now()-t0))));
     }catch(e){ if(!stop()){ leaveQueue(); toast((__E?'Could not reach the server':'Chưa nối được máy chủ')); botMatch(); } } };
   NET.set('queue/'+my,card).then(()=>{ if(stop()) return; m.un=NET.watch('queue/'+my,d=>{ if(d&&d.m&&!stop()&&!m.j&&!m.claim){ m.j=true; NET.get('pvp/'+d.m).then(i=>{ if(i&&i.b===my&&i.ver===VER) go(d.m,'b',i); else if(i&&i.b===my) NET.set('queue/'+my,card).then(()=>{ m.j=false; }).catch(()=>{}); else m.j=false; }).catch(()=>{ m.j=false; }); } }); look(); }).catch(()=>{ if(!stop()){ leaveQueue(); toast((__E?'Could not reach the server':'Chưa nối được máy chủ')); botMatch(); } });
 }
