@@ -46,16 +46,18 @@ service cloud.firestore {
     match /players/{u} {
       function cnt(x) { return x is int && x >= 0 && x < 1000000; }
       function shape() {
-        return any() && uid() == u && D().keys().hasOnly(['n','acc','name','born','t','g','w','l','el','lang','ver']) && now(D().t)
+        return any() && uid() == u && D().keys().hasOnly(['n','acc','name','born','t','g','w','l','el','lang','ver','src']) && now(D().t)
           && D().acc == me() && D().name == (me() ? request.auth.token.email.split('@')[0] : '')
           && cnt(D().n) && cnt(D().g) && cnt(D().w) && cnt(D().l) && cnt(D().ver)
-          && D().el is string && D().el.size() <= 20 && D().lang in ['vi', 'en'];
+          && D().el is string && D().el.size() <= 20 && D().lang in ['vi', 'en']
+          && (!('src' in D()) || (D().src is string && D().src.matches('^[a-z0-9]{1,12}$')));
       }
       allow get: if (any() && uid() == u) || boss();
       allow list: if boss();
       allow create: if shape() && now(D().born) && (me() ? D().n == 0 : (D().n > 0 && getAfter(/databases/$(db)/documents/meta/guests).data.n == D().n && existsAfter(/databases/$(db)/documents/meta/guests)
         && (exists(/databases/$(db)/documents/meta/guests) ? get(/databases/$(db)/documents/meta/guests).data.n + 1 : 1) == D().n));
-      allow update: if shape() && D().born == resource.data.born && D().n == resource.data.n;
+      allow update: if shape() && D().born == resource.data.born && D().n == resource.data.n
+        && D().get('src', '') == resource.data.get('src', '');
     }
     match /meta/guests {
       function next() { return any() && D().keys().hasOnly(['n']) && !exists(/databases/$(db)/documents/players/$(uid())) && getAfter(/databases/$(db)/documents/players/$(uid())).data.n == D().n; }
