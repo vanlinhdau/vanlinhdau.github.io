@@ -1,7 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    function me() { return request.auth != null; }
+    // me: tài khoản có tên và mật khẩu. any: cả khách ẩn danh. boss: chủ game, chỉ để đọc thống kê
+    function any() { return request.auth != null; }
+    function me() { return request.auth != null && request.auth.token.get('email', '') != ''; }
+    function boss() { return me() && request.auth.token.email == 'drhin@players.van-linh-dau.firebaseapp.com'; }
     function uid() { return request.auth.uid; }
     function D() { return request.resource.data; }
     function now(f) { return f == request.time; }
@@ -37,6 +40,33 @@ service cloud.firestore {
         allow get, list: if me() && uid() == u;
         allow create: if me() && uid() == u && D().keys().size() <= 32;
       }
+    }
+
+    // Người chơi (khách và tài khoản): n là số khách, 0 nếu vào thẳng bằng tài khoản
+    match /players/{u} {
+      function cnt(x) { return x is int && x >= 0 && x < 1000000; }
+      function shape() {
+        return any() && uid() == u && D().keys().hasOnly(['n','acc','name','born','t','g','w','l','el','lang','ver']) && now(D().t)
+          && D().acc == me() && D().name == (me() ? request.auth.token.email.split('@')[0] : '')
+          && cnt(D().n) && cnt(D().g) && cnt(D().w) && cnt(D().l) && cnt(D().ver)
+          && D().el is string && D().el.size() <= 20 && D().lang in ['vi', 'en'];
+      }
+      allow get: if (any() && uid() == u) || boss();
+      allow list: if boss();
+      allow create: if shape() && now(D().born) && (me() ? D().n == 0 : (D().n > 0 && getAfter(/databases/$(db)/documents/meta/guests).data.n == D().n && existsAfter(/databases/$(db)/documents/meta/guests)
+        && (exists(/databases/$(db)/documents/meta/guests) ? get(/databases/$(db)/documents/meta/guests).data.n + 1 : 1) == D().n));
+      allow update: if shape() && D().born == resource.data.born && D().n == resource.data.n;
+    }
+    match /meta/guests {
+      function next() { return any() && D().keys().hasOnly(['n']) && !exists(/databases/$(db)/documents/players/$(uid())) && getAfter(/databases/$(db)/documents/players/$(uid())).data.n == D().n; }
+      allow get: if any();
+      allow create: if next() && D().n == 1;
+      allow update: if next() && D().n == resource.data.n + 1;
+    }
+    // Ai vào chơi trong ngày (số ngày giờ Việt Nam), mỗi người một phiếu
+    match /days/{d}/u/{u} {
+      allow get, list: if boss();
+      allow create: if any() && uid() == u && d == string(vnDay()) && D().keys().hasOnly(['acc','t']) && D().acc == me() && now(D().t);
     }
 
     // Góp ý: chỉ ghi, mỗi tài khoản một góp ý mỗi 10 phút, không ai đọc được từ game (chủ game xem trong Firebase)
