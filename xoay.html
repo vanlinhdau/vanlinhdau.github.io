@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vạn Linh Đấu</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#dfeae3;overscroll-behavior:none;touch-action:manipulation}
+iframe{position:fixed;top:0;left:0;border:0;transform-origin:0 0}
+</style>
+</head>
+<body>
+<iframe id="g" title="Vạn Linh Đấu" allow="autoplay; fullscreen; clipboard-write; web-share"></iframe>
+<script>
+// Giữ game nằm ngang khi máy khóa xoay: khung quay 90 độ. Máy tự xoay ngang thì khung trở lại thẳng.
+var g=document.getElementById('g');
+try{ if(localStorage.getItem('vld-lang')==='en'){ document.documentElement.lang='en'; document.title=g.title='Myriad Spirits'; } }catch(e){}
+function typing(){ try{ return /^(INPUT|TEXTAREA)$/.test(g.contentDocument.activeElement.tagName); }catch(e){ return false; } }
+function fit(){
+  if(typing()) return; // bàn phím đang mở, đừng đổi khung
+  var w=innerWidth, h=innerHeight, tall=h>=w, L=tall?h:w, N=tall?w:h, W=Math.max(L,640), k=L/W;
+  g.style.width=W+'px'; g.style.height=N/k+'px';
+  g.style.transform=tall?'translateX('+w+'px) rotate(90deg) scale('+k+')':'scale('+k+')';
+}
+fit(); addEventListener('resize',fit); addEventListener('orientationchange',function(){setTimeout(fit,250)});
+g.src='index.html';
+</script>
+</body>
+</html>
